@@ -34,7 +34,7 @@ if not gpu_api_key:
 
 # Must be set before tau2 imports litellm
 os.environ["OPENAI_API_BASE"] = gpu_api_base
-os.environ["OPENAI_API_KEY"] = "dummy"  # real auth is via X-API-Key header
+os.environ["OPENAI_API_KEY"] = gpu_api_key  # ASU LiteLLM proxy authenticates via Authorization: Bearer
 
 import litellm
 import httpx

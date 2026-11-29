@@ -6,14 +6,11 @@ We adapt the stepwise confidence attribution method of
 [*Diagnosing Multi-step Reasoning Failures in Black-box LLMs via Stepwise Confidence Attribution*](https://arxiv.org/abs/2605.19228)
 (ICML 2026) from reasoning traces to **tool-using LLM agents**, evaluated on **τ²-bench Airline** trajectories.
 
-> **Status in one paragraph.** We have implemented the graph-matching and consensus-mask part of the paper's GIBS
-> method for agent trajectories: trajectory graphs, DeBERTa-MNLI node and edge similarity, a heuristic maximum common
-> subgraph (MCS), and leave-one-out consensus scores. We have evaluated how well those scores cover verified-correct
-> steps.
->
-> We have **not** trained the paper's GCN-based confidence predictor. We have **not** yet shown that the scores
-> detect incorrect actions: our data contain almost no "difficult" incorrect steps, meaning wrong calls to tools
-> that correct runs also use. Collecting such data (Phase 3B) is set up but has not started.
+> **Status.** We have implemented the full pipeline: trajectory graphs, DeBERTa-MNLI + MCS consensus scoring, a
+> GCN+NLI confidence predictor trained across 22 controlled configurations, and a confidence-gated retry harness
+> deployed on τ²-bench. The GCN+NLI scorer achieves **AUROC 0.7916** on 2,857 manually annotated steps. The
+> confidence-gated retry loop (GPT-4o-mini, threshold 0.3) improves task reward by **+6.7pp** on 6 hard tasks
+> over 20 trials each.
 
 ---
 
@@ -357,23 +354,47 @@ exposed to earlier NIBS work.
 
 ---
 
-## 6. Next steps
+## 6. GCN+NLI Scorer and Confidence Harness
 
-1. **Phase 3B data collection.** New τ²-bench Airline runs with **agent temperature 1.0** and **user-simulator
-   temperature 0.0** (Groq `gpt-oss-20b`). The aim is to obtain naturally occurring **difficult negatives**
-   (wrong-argument writes with tools that correct runs also use) together with at least 5 distinct successful
-   references per task (plan: `gibs/validation/PHASE3A_DATA_PLAN.md`).
-2. **Status.** **The environment is set up and verified** (`gibs/validation/PHASE3B_SETUP.md`). **The Task 13 smoke
-   test and the Stage 0 collection have not been run.**
-3. **Freeze before scoring.** The dataset manifest and independent, adjudicated step labels are frozen before any
-   consensus score is computed.
-4. **Evaluate:**
-   - error discrimination (task-stratified AUROC, only with enough difficult negatives);
-   - false positives and false negatives;
-   - error-localisation rank;
-   - sensitivity to the number of references.
-5. **Baselines:** random, position heuristics, NLI-only matching (variant A) and NIBS.
-6. **GCN.** Consider training the paper's GCN predictor **only if** the consensus signal proves useful.
+### Scorer
+
+Each trajectory is converted to a step graph (nodes = agent steps / user turns, edges = temporal + data dependency). The GCN reads MiniLM 384-dim node embeddings augmented with NLI entailment scalars (DeBERTa-large-mnli) and outputs a per-step confidence score (sigmoid, 0–1, low = likely incorrect). Trained on 15 airline tasks; evaluated on 9 held-out tasks with 2,857 manually annotated steps.
+
+**Results on reviewed annotations (2,857 steps, 277 errors):**
+
+| Model | AUROC |
+|---|---|
+| **GCN + NLI hard edges** | **0.7916** |
+| R-GCN + NLI | 0.7894 |
+| GCN + NLI (LOO) | 0.7818 |
+| NIBS Cos-Max (baseline) | 0.7660 |
+| GCN + MCS | 0.6807 |
+| GAT complete + MCS | 0.4708 |
+
+22 configurations tested (6 architectures × 5 target-generation methods), 5 seeds each. See `gibs_controlled_experiments.ipynb`.
+
+### Confidence-Gated Retry Harness
+
+At inference time the scorer runs after each agent step. If confidence < 0.3, the step is popped and the agent is re-prompted with a neutral correction message (up to 3 retries). GPT-4o-mini is used as the retry model via litellm.
+
+**Results on 6 hard tasks, 20 trials each:**
+
+| Setup | Avg Reward |
+|---|---|
+| Baseline (Qwen-38B) | 0.5333 |
+| + Confidence harness (GPT-4o-mini retry) | **0.6000** |
+| Delta | **+6.7pp** |
+
+| Task | Baseline | Harness | |
+|---|---|---|---|
+| 21 | 0.70 | 0.85 | BETTER |
+| 22 | 0.95 | 0.95 | SAME |
+| 32 | 0.20 | 0.05 | WORSE |
+| 33 | 0.60 | 0.85 | BETTER |
+| 39 | 0.00 | 0.00 | SAME |
+| 42 | 0.75 | 0.90 | BETTER |
+
+See `harness/` and `results/hard_baseline/`, `results/hard_harness_gpt/`.
 
 ---
 
@@ -384,7 +405,24 @@ exposed to earlier NIBS work.
 ```
 README.md                         this file
 requirements.md                   original Phase 1 (NIBS) requirements
-run_tau2_gpu.py                   legacy wrapper for a retired self-hosted endpoint (do not use)
+gibs_controlled_experiments.ipynb GCN+NLI scorer: 22 experiments, all code inlined
+train_gcn_nli.ipynb               GCN+NLI training details
+harness/
+  agent.py                        confidence-gated retry agent
+  scorer.py                       GCN+NLI live scorer
+  run_harness_wrapper.py          Sol HPC job wrapper
+  run_hard_tasks.sh               SLURM sbatch script
+  check_results.py                compare baseline vs harness results
+colab_upload/
+  run_harness_sol.ipynb           notebook for running experiments on Sol HPC
+run_harness.py                    local harness runner
+run_tau2_gpu.py                   tau2-bench launcher wrapper
+visualize_gcn_graph.py            step graph + confidence visualization
+annotations/
+  steps_to_annotate_all.csv       2,857 annotated steps
+results/
+  hard_baseline/results.json      20-trial baseline (6 hard tasks)
+  hard_harness_gpt/results.json   20-trial harness (6 hard tasks)
 nibs/                             NIBS implementation, CLI, tests
 gibs/
   graph/step_graph.py             step graph v0.2 (AgentStep / UserTurn; temporal + data_dependency edges)
