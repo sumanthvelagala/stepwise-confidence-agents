@@ -63,7 +63,7 @@ is too permissive. Both effects are measured in our reports.
 
 ---
 
-## 2. Our GIBS architecture (what is implemented)
+## 2. Phase 1: Step Graphs and MCS Architecture
 
 ```
 τ²-bench results.json ──► step graph ──► projected graph ──► MCS vs. each successful reference ──► consensus scores
@@ -196,7 +196,7 @@ team's NIBS implementation. Neither is the NLI + MCS pipeline described here.
 
 ---
 
-## 3. Real trajectory comparison: Task 25 (a development task)
+## 3. Phase 1: Trajectory Comparison Example (Task 25)
 
 **Task 25.** The user (Ivan Muller, `ivan_muller_7015`) wants a booking for his friend Ivan Smith that is **exactly
 the same** as his current reservation `G72NSF`.
@@ -255,7 +255,7 @@ the two results are near-paraphrases; they differ only in one date, one flight n
 
 ---
 
-## 4. How similarity and consensus are computed (Task 25, verified)
+## 4. Phase 1: Consensus Score Walkthrough (Task 25, verified)
 
 Every number below is printed by `gibs/validation/readme_task25_example.py`, which reads the stored C4 outputs
 (`gibs/validation/results_c4/task25_C4.json`) and recomputes the node scores from the NLI cache. In that run:
@@ -309,7 +309,7 @@ case**, from a development task, so it illustrates the mechanism and is not evid
 
 ---
 
-## 5. Results so far (verified in the reports)
+## 5. Phase 1: Results and Limitations
 
 **Dataset audit** (`gibs/validation/DATASET_AUDIT.md`):
 
@@ -354,7 +354,7 @@ exposed to earlier NIBS work.
 
 ---
 
-## 6. GCN+NLI Scorer and Confidence Harness
+## 6. Phase 2: GCN+NLI Scorer and Confidence Harness
 
 ### Scorer
 
