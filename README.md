@@ -360,18 +360,25 @@ exposed to earlier NIBS work.
 
 Each trajectory is converted to a step graph (nodes = agent steps / user turns, edges = temporal + data dependency). The GCN reads MiniLM 384-dim node embeddings augmented with NLI entailment scalars (DeBERTa-large-mnli) and outputs a per-step confidence score (sigmoid, 0–1, low = likely incorrect). Trained on 15 airline tasks; evaluated on 9 held-out tasks with 2,857 manually annotated steps.
 
-**Results on reviewed annotations (2,857 steps, 277 errors):**
+**Results on reviewed annotations (2,857 steps, 277 errors, 5 seeds each):**
 
-| Model | AUROC |
-|---|---|
-| **GCN + NLI hard edges** | **0.7916** |
-| R-GCN + NLI | 0.7894 |
-| GCN + NLI (LOO) | 0.7818 |
-| NIBS Cos-Max (baseline) | 0.7660 |
-| GCN + MCS | 0.6807 |
-| GAT complete + MCS | 0.4708 |
+| Experiment | Architecture | Targets | AUROC |
+|---|---|---|---|
+| **09_gcn_nli_hard_edges** | **GCN** | **NLI (hard edges)** | **0.7916** |
+| 06_rgcn_nli_loo | R-GCN | NLI | 0.7894 |
+| 21_gcn_nli_loo_plain_bce | GCN | NLI (BCE loss) | 0.7890 |
+| 01_gcn_nli_loo | GCN | NLI | 0.7818 |
+| 07_gat_masked_nli_loo | GAT (masked) | NLI | 0.7714 |
+| 00_gcn_nli_self | GCN | NLI (self-inclusive) | 0.7775 |
+| 11_rgcn_nli_hard_edges | R-GCN | NLI (hard edges) | 0.7738 |
+| 10_gcn_nli_weighted_edges | GCN | NLI (weighted edges) | 0.7323 |
+| 03_rgcn_mcs_loo | R-GCN | MCS | 0.7035 |
+| 04_gat_masked_mcs_loo | GAT (masked) | MCS | 0.7109 |
+| 02_gcn_mcs_loo | GCN | MCS | 0.6807 |
+| 05_gat_complete_mcs_loo | GAT (complete) | MCS | 0.4708 |
+| *NIBS Cos-Max (reference-based baseline)* | — | — | *0.7660* |
 
-22 configurations tested (6 architectures × 5 target-generation methods), 5 seeds each. See `gibs_controlled_experiments.ipynb`.
+22 configurations total. Best: **GCN + NLI hard edges (AUROC 0.7916)**. See `gibs_controlled_experiments.ipynb`.
 
 ### Confidence-Gated Retry Harness
 
@@ -482,6 +489,59 @@ Without a populated NLI cache, it computes the needed scores with the model.
 | Dataset audit | `dataset_audit.py` | `results_audit/` |
 
 All `compute` steps are resumable and never overwrite existing result files.
+
+### Reproducing the GCN+NLI scorer (gibs_controlled_experiments.ipynb)
+
+The notebook is fully self-contained (all GIBS/MCS/NLI code is inlined).
+
+**Required inputs:**
+- Trajectory data: `results/free_asu/main-qwen38-27b-serial-none/results.json` (Qwen-38B runs on 24 airline tasks — not in repo due to size; available on Sol at `/home/svelag11/agentic/results/free_asu/`)
+- Reviewed annotations: `annotations/steps_to_annotate_reviewed.csv` (in repo)
+
+**Setup:**
+1. Set `DRIVE_BASE` at the top of the notebook to your local path containing both the results JSON and annotation CSV
+2. Install dependencies: `pip install torch transformers sentence-transformers scikit-learn pandas tqdm`
+3. Run all cells in order. Models downloaded from Hugging Face on first use:
+   - `microsoft/deberta-large-mnli`
+   - `sentence-transformers/all-MiniLM-L6-v2`
+
+**Key experiments:**
+- Cells 21–42: train 22 configurations (22 × 5 seeds)
+- Cell 48: summary table on training annotations
+- Cell 49: re-evaluate all 22 on `steps_to_annotate_reviewed.csv` ← **final results**
+- Best model: `09_gcn_nli_hard_edges` (AUROC 0.7916)
+
+Checkpoints are saved to `{DRIVE_BASE}/checkpoints/` per experiment and seed.
+
+---
+
+### Reproducing the confidence harness
+
+**Prerequisites:**
+- τ²-bench installed at `../tau2-bench` (see `harness/run_hard_tasks.sh`)
+- Trained checkpoint at `checkpoints/09_gcn_nli_hard_edges_b4e88b52c5cee06d/seed{0..4}.pt`
+- `.env` file with:
+  ```
+  GPU_API_KEY=<your key>
+  GPU_API_BASE=<your LLM endpoint>
+  OPENAI_API_KEY=<your OpenAI key>
+  ```
+
+**Run on Sol (HPC):**
+```bash
+sbatch harness/run_hard_tasks.sh
+# Results → results/hard_baseline/ and results/hard_harness_gpt/
+python3 harness/check_results.py   # compare baseline vs harness
+```
+
+**Run locally:**
+```bash
+python3 run_harness.py
+```
+
+The harness scores each step live. If confidence < 0.3, the step is popped and the agent is re-prompted (up to 3 retries). With no checkpoint loaded, scorer returns 1.0 and no retries are triggered (stub mode).
+
+---
 
 ### Benchmark and model configuration
 
