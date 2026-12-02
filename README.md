@@ -38,6 +38,19 @@ trajectories*: multi-turn conversations in which the agent calls tools that chan
 | S3 | The learned scorer detects incorrect steps better than chance and at least as well as the paper's NIBS baseline, **without reference runs at test time** | Step AUROC on held-out tasks vs NIBS | Met on the main set: GCN + NLI 0.792 vs NIBS Cos-Max 0.766 / NLI-Max 0.722 (§6). Not met on the second set: GIBS (MCS target) 0.752 vs NIBS NLI-Max 0.788 ([`praneeth/ml_gibs/`](praneeth/ml_gibs/)) |
 | S4 | The score is useful to an agent at run time: a confidence-gated retry improves task pass rate over the same agent without it | τ²-bench pass rate | Not shown: +6.7 pp on 6 tasks with a stronger retry model (GPT-4o-mini, §6); −3 pp, not significant, on all 50 tasks with the same model ([`praneeth/harness_sol_run/`](praneeth/harness_sol_run/)) |
 
+**About the evaluation requirements.** This is a research project, mentored by the stakeholder Xiaoou Liu: it adapts
+a published step-attribution method (NIBS/GIBS) to agent trajectories, rather than building an agent product. The course
+requirement of "at least two baselines on at least two datasets" is written for agent-building projects, so we meet it in
+the form that fits a research adaptation, and state where it falls short:
+- **Baselines:** the paper's own training-free NIBS (Cos-Max, NLI-Max), the paper-style GIBS (GNN on the MCS consensus
+  target), and random, all on the same held-out labels (§6).
+- **Evaluation sets:** two independently labelled sets of held-out tasks: 2,857 steps on 9 tasks and 1,837 steps on 5
+  other tasks ([`praneeth/ml_gibs/`](praneeth/ml_gibs/)). The Phase 1 Groq `gpt-oss-20b` trajectories (§5) and the paper-method
+  comparison in [`results/paper_comparison/`](results/paper_comparison/REPORT.md) add a second agent model, with
+  automatic rather than human labels.
+- **Not covered:** a second benchmark domain (e.g. τ²-bench Retail). The scorer would have to be retrained there from
+  scratch (see Limitations in §6).
+
 ---
 
 ## Pipeline at a glance
@@ -428,11 +441,14 @@ Each trajectory is converted to a step graph (nodes = agent steps / user turns, 
 | 10_gcn_nli_weighted_edges | GCN | NLI (weighted edges) | 0.7323 |
 | 03_rgcn_mcs_loo | R-GCN | MCS | 0.7035 |
 | 04_gat_masked_mcs_loo | GAT (masked) | MCS | 0.7109 |
-| 02_gcn_mcs_loo | GCN | MCS | 0.6807 |
+| 02_gcn_mcs_loo (paper-style GIBS target) | GCN | MCS | 0.6807 |
 | 05_gat_complete_mcs_loo | GAT (complete) | MCS | 0.4708 |
-| *NIBS Cos-Max (reference-based baseline)* | — | — | *0.7660* |
+| *NIBS Cos-Max (paper baseline, reference-based)* | — | — | *0.7660* |
+| *NIBS NLI-Max (paper baseline, reference-based)* | — | — | *0.722* |
+| *Random* | — | — | *0.500* |
 
-22 configurations total. Best: **GCN + NLI hard edges (AUROC 0.7916)**. See `gibs_controlled_experiments.ipynb`.
+22 configurations total. Best: **GCN + NLI hard edges (AUROC 0.7916)**. See `gibs_controlled_experiments.ipynb` (cell 49 for the
+models, cell 53 for the NIBS baselines). The NIBS baselines use successful reference runs at test time; the learned scorers do not.
 
 ### Confidence-Gated Retry Harness
 
@@ -456,6 +472,57 @@ At inference time the scorer runs after each agent step. If confidence < 0.3, th
 | 42 | 0.75 | 0.90 | BETTER |
 
 See `harness/` and `results/hard_baseline/`, `results/hard_harness_gpt/`.
+
+### End-to-end example: one harness run (task 24, trial 0)
+
+Source: simulation `01847ca2` in [`praneeth/harness_sol_run/results/harness_results.json`](praneeth/harness_sol_run/results/harness_results.json); flag and confidence from
+[`harness_run.log`](praneeth/harness_sol_run/results/harness_run.log), matched to the message by
+[`analyze_run.py`](praneeth/harness_sol_run/harness/analyze_run.py). Same-model harness, threshold 0.6.
+
+**Task (simulated customer Mia Kim):** remove a passenger from reservation H9ZU1C (not allowed, so cancel instead; accept
+if cancellation is not possible), then book the cheapest direct round trip New York → West Coast, May 20–25, basic
+economy, paying with the smaller gift card first.
+
+| Step | Agent action | Scorer / harness |
+|---|---|---|
+| 2 | First reply to "remove a passenger" | First attempt scored **0.117 < 0.6**, so it was dropped and regenerated once; the kept reply refuses (the policy does not allow changing the number of passengers) and passed the gate |
+| 6–10 | `get_reservation_details(H9ZU1C)`, `get_flight_status` × 2 | passed |
+| 14–32 | `list_all_airports`, then `search_direct_flight` for EWR/JFK → SFO/LAX/SEA and back | passed |
+| 34–42 | Presents the options, looks up the profile, splits payment $39 + $67 across the two gift cards | passed |
+| 44 | `book_reservation(JFK→SEA, HAT069 05-20 / HAT276 05-25, basic economy, gift cards 39 + 67, 1 free bag)` | passed |
+
+**Output:** reservation HATHAT, identical to the gold action; **reward 1.0**. The baseline agent failed both trials of
+this task. **What this does and does not show:** the harness intervened once, at step 2, and the kept reply matches
+what the baseline agent also said at that point. The baseline failures came later and for other reasons (one run hit
+the 200-step limit; the other repeated a user-profile JSON as its message). So this run shows the full loop working
+(task → tool calls → per-step scores → retry → database result), but the improvement on this task is not caused by
+the retry. The harness's other trial of task 24 passed with no intervention.
+
+### Failure analysis: the scorer misses a wrong write (task 12, trial 1)
+
+Source: simulation `9a1bf903` in [`praneeth/harness_sol_run/results/harness_results.json`](praneeth/harness_sol_run/results/harness_results.json). Reward 0.0 (DB check failed, communication check passed).
+
+**Task:** upgrade reservation YAX4DR (2 passengers) to business only if the extra cost is at most $650; otherwise try
+to upgrade only the companion, then add 2 free checked bags. Gold actions: look up the reservation, search both flights,
+`calculate` the difference (above $650), so no cabin change; then `update_reservation_baggages`.
+
+| Step | What happened (observed) | Scorer |
+|---|---|---|
+| 12 | Asks the customer to confirm the business upgrade **without stating its price** (the policy requires listing the action details before confirmation); no flight search or `calculate` | not flagged |
+| 14 | `update_reservation_flights(cabin=business)`: **charges $1,200**, above the customer's $650 limit | **not flagged** |
+| 20 | Reverts to economy after the customer objects; the refund is **$1,170, not $1,200** | not flagged |
+| 22 | Correctly explains that all passengers must fly in the same cabin (this is one of the task's required statements) | **flagged 3 times** (0.318, 0.016, 0.461) and kept unscored at the retry limit |
+| 26 | Adds 2 free bags (correct) | not flagged |
+
+**Where it went wrong:** step 14 is the error that changed the database; the upgrade plus partial refund left the
+reservation different from the gold state. **Observed:** the scorer let every database write through on the first
+try and spent all three retries on a correct policy message. This matches the run-level pattern: 35.5% of messages to
+the customer are flagged vs about 4–14% of lookups ([`analysis.txt`](praneeth/harness_sol_run/results/analysis.txt)).
+**Suspected causes (not tested):** (1) the error is an *omission* (no price search or `calculate` before the write), and
+a step graph has no node for a missing step; (2) at run time the scorer sees only the steps so far, while it was trained
+on full trajectories; (3) the scorer's NLI feature compares a step with the policy text, and a policy-quoting refusal can
+look contradictory to it. **Next steps:** score write actions against the preceding lookups (did the agent check the
+price?), train on prefixes, and evaluate the flagging precision on messages separately from tool calls.
 
 ### Limitations (Phase 2)
 
