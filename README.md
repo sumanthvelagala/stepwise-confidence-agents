@@ -12,6 +12,11 @@ We adapt the stepwise confidence attribution method of
 > confidence-gated retry loop (GPT-4o-mini, threshold 0.3) improves task reward by **+6.7pp** on 6 hard tasks
 > over 20 trials each.
 
+**Final submission:** branch `main`, commit `<fill in after the final merge>`.
+**Main artifacts:** [`gibs_controlled_experiments.ipynb`](gibs_controlled_experiments.ipynb) (22 controlled experiments) and
+[`annotations/steps_to_annotate_reviewed.csv`](annotations/steps_to_annotate_reviewed.csv) (2,857 reviewed step labels).
+**Team contributions:** see [§8](#8-team-contributions). **External code, models and services:** see [§9](#9-external-code-models-and-services).
+
 ---
 
 ## 1. Project overview
@@ -388,7 +393,7 @@ At inference time the scorer runs after each agent step. If confidence < 0.3, th
 
 | Setup | Avg Reward |
 |---|---|
-| Baseline (Qwen-38B) | 0.5333 |
+| Baseline (Qwen3.8-27B) | 0.5333 |
 | + Confidence harness (GPT-4o-mini retry) | **0.6000** |
 | Delta | **+6.7pp** |
 
@@ -495,7 +500,7 @@ All `compute` steps are resumable and never overwrite existing result files.
 The notebook is fully self-contained (all GIBS/MCS/NLI code is inlined).
 
 **Required inputs:**
-- Trajectory data: `results/free_asu/main-qwen38-27b-serial-none/results.json` (Qwen-38B runs on 24 airline tasks — not in repo due to size; available on Sol at `/home/svelag11/agentic/results/free_asu/`)
+- Trajectory data: `results/free_asu/main-qwen38-27b-serial-none/results.json` (Qwen3.8-27B runs on 24 airline tasks — not in repo due to size; available on Sol at `/home/svelag11/agentic/results/free_asu/`)
 - Reviewed annotations: `annotations/steps_to_annotate_reviewed.csv` (in repo)
 
 **Setup:**
@@ -573,3 +578,35 @@ cd nibs && python run_nibs.py ../results/pilot/tasks_25_40_48/results.json --agg
 ```
 
 Tests: `python -m pytest nibs/tests -q`. These need no API calls.
+
+---
+
+## 8. Team contributions
+
+Commit links point to this repository. Work done outside commits (data collection runs, labelling, Sol jobs) is
+listed with the reports and logs that record it.
+
+| Student | GitHub username | Specific contributions | Supporting evidence |
+|---|---|---|---|
+| Sumanth Reddy Velagala | [`sumanthvelagala`](https://github.com/sumanthvelagala) | Repository setup and initial NIBS implementation; Groq τ²-bench pilot and probe runs; Phase 1/2 experiment notebooks; step-annotation tool and CSV export; GCN+NLI controlled experiments (22 configurations × 5 seeds); confidence-gated retry harness and its Sol runs | Commits [`44ae132d`](https://github.com/sumanthvelagala/stepwise-confidence-agents/commit/44ae132d), [`810306dc`](https://github.com/sumanthvelagala/stepwise-confidence-agents/commit/810306dc), [`184159b9`](https://github.com/sumanthvelagala/stepwise-confidence-agents/commit/184159b9), [`25e1bf09`](https://github.com/sumanthvelagala/stepwise-confidence-agents/commit/25e1bf09), [`59f9f4ad`](https://github.com/sumanthvelagala/stepwise-confidence-agents/commit/59f9f4ad), [`14be205f`](https://github.com/sumanthvelagala/stepwise-confidence-agents/commit/14be205f); [`gibs_controlled_experiments.ipynb`](gibs_controlled_experiments.ipynb), [`harness/`](harness/) |
+| Praneeth Kumar Geddapu | [`praneethkumargeddapu`](https://github.com/praneethkumargeddapu) | NLI + MCS GIBS consensus pipeline and its evaluations; NA-MCS, GED and GCN+NLI experiments | Commit [`49fdc9f4`](https://github.com/sumanthvelagala/stepwise-confidence-agents/commit/49fdc9f4); [`gibs/mcs/`](gibs/mcs/), [`gibs/validation/`](gibs/validation/) |
+| Pardha Praneeth Pudi | [`Praneeth1037`](https://github.com/Praneeth1037) | Fresh trajectory collection on ASU's hosted Qwen3.8-27B (50 tasks × 20 = 1,000 graded runs, resumable, audited); MCS/C4 consensus targets and the paper-GIBS / C4 vs NIBS comparison on held-out task folds; NIBS evaluation protocol; reference-cap (3–5 vs 17) comparison; local demo UI; poster | PR `<link>`; [`collection/`](collection/), [`run_tau2.py`](run_tau2.py), [`gibs/fresh/`](gibs/fresh/), [`gibs/comparison/`](gibs/comparison/), [`gibs/learned/`](gibs/learned/), [`nibs/run_evaluation.py`](nibs/run_evaluation.py), [`demo_ui/`](demo_ui/), [`poster/`](poster/); reports: [collection results](results/free_asu/main-qwen38-27b-serial-none/COLLECTION_RESULTS.md), [all-task comparison](results/fresh_all_tasks/REPORT.md), [reference-cap comparison](results/fresh_refs_3_17/REFERENCE_CAP_COMPARISON.md), [paper comparison](results/paper_comparison/REPORT.md) |
+
+Shared work: the 2,857 evaluation steps were hand-labelled and reviewed by the team
+([`annotations/steps_to_annotate_reviewed.csv`](annotations/steps_to_annotate_reviewed.csv)).
+
+---
+
+## 9. External code, models and services
+
+| Item | Used for |
+|---|---|
+| [τ²-bench](https://github.com/sierra-research/tau2-bench) (Airline domain) | Environment, simulated customer, tools, grading |
+| Qwen3.8-27B via ASU Research Computing's hosted API (`openai.rc.asu.edu`) | Service agent and customer simulator for the fresh collection and harness runs |
+| Groq `gpt-oss-20b` | Agent and customer for the earlier Phase 1 trajectories |
+| OpenAI GPT-4o-mini | Retry model in the confidence harness |
+| `microsoft/deberta-large-mnli` | NLI entailment (features, targets, edges, MCS matching) |
+| `sentence-transformers/all-MiniLM-L6-v2` | Step text embeddings (GCN node features) |
+| `bert-base-uncased` and the paper authors' released code (commit `1ccc8b85`) | Released NIBS/GIBS baselines |
+| PyTorch, Hugging Face Transformers, scikit-learn, NetworkX, SciPy, POT | Models, metrics, graph utilities, optimal transport |
+| ASU Sol HPC (A100 GPUs) | NLI/MCS target computation, GCN training, harness runs |

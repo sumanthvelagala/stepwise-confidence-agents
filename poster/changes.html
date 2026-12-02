@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster Changes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=block" rel="stylesheet">
+<style>
+  @page { size: Letter landscape; margin: 0.45in; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, Helvetica, Arial, sans-serif; color: #161b33; font-size: 10.5pt; line-height: 1.35; margin: 0; }
+  h1 { font-size: 18pt; margin: 0 0 2pt; }
+  .sub { color: #474e70; margin: 0 0 10pt; }
+  h2 { font-size: 12.5pt; margin: 14pt 0 5pt; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th, td { border: 1px solid #d9d6cc; padding: 5pt 7pt; vertical-align: top; text-align: left; }
+  th { background: #161b33; color: #fff; font-weight: 700; font-size: 10pt; }
+  tr:nth-child(even) td { background: #f6f4ef; }
+  td.n { font-weight: 800; }
+  td.s { font-weight: 600; }
+  .note { margin-top: 10pt; background: #fff5dc; border-left: 4pt solid #f4b740; padding: 6pt 9pt; }
+  tr { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<h1>Group 11 Poster: Changes Made After TA Feedback</h1>
+<p class="sub">File: Group11_Poster.pdf (24 × 36 in, portrait, 1 page). Each row lists the TA’s request, where on the poster it was addressed, and what changed.</p>
+
+<h2>Changes requested by the TA</h2>
+<table>
+  <tr><th style="width:13%">TA request</th><th style="width:14%">Where on poster</th><th style="width:22%">Before</th><th style="width:51%">After</th></tr>
+  <tr><td class="n">1. Motivation</td><td class="s">§1 “Why step-level confidence?” (top left)</td>
+    <td>Section titled “The problem”: one sentence and a sketch, with a short “why it matters” note.</td>
+    <td>Retitled, with three labelled boxes. <b>Why it is needed:</b> agents act over many turns and change real data; one wrong step can sink a run, and finding it by hand does not scale. <b>What a final success rate leaves unresolved:</b> which step failed, whether it could have been stopped before changing the database, and what to fix. <b>How our scores help:</b> review the lowest-scoring steps first, trigger a retry or hand-off before risky actions, and compare runs step by step.</td></tr>
+  <tr><td class="n">2. Evaluation labels</td><td class="s">§7, purple box above the AUROC chart</td>
+    <td>Chart subtitle only: “2,857 labelled steps from 9 held-out tasks.”</td>
+    <td>New box “The 2,857 evaluation labels” with four rows. <b>What:</b> one label per agent step, covering all steps of the 180 runs (pass and fail) in the 9 held-out tasks; 277 incorrect, 2,580 correct. <b>Who:</b> hand-labelled by our team in an annotation tool, then reviewed. <b>Criteria:</b> given the policy, the conversation so far and the gold actions, is this step correct at this point? <b>Meaning:</b> step correctness, not contribution to the failure. A one-line AUROC definition was also added.</td></tr>
+  <tr><td class="n">3. Case study scores</td><td class="s">§5 “Case study (Task 1)”</td>
+    <td>Passing and failing runs side by side, with red highlights on the errors and no scores.</td>
+    <td>Rebuilt from the team’s step graph with <b>GCN + NLI edges</b> confidence scores (our best model, which never saw Task 1). Every agent and tool step now has a colour-coded score badge. A new table compares decision points. <b>Eligibility:</b> 0.58 (correct flag) vs. 0.23 (false “within 24 h” claim). <b>Refund question:</b> 0.14 (correct refusal) vs. 0.14 (false refund promise). <i>cancel_reservation</i> scores 0.17. The table shows the first wrong claim already drops to 0.23, while the correct refusal in the passing run is also flagged (0.14).</td></tr>
+  <tr><td class="n">4. Graph construction</td><td class="s">§6 “Inside the step graph” (right of §5)</td>
+    <td>Section 6 showed the retry harness diagram. Approach B gave only a one-line description of the graph.</td>
+    <td>New section with a small diagram and labelled rows. <b>Nodes:</b> one per agent step; MiniLM text embedding plus 2 NLI scores; customer turns are not nodes. <b>Temporal:</b> step i → i+1. <b>Dependency:</b> each tool argument links to the earliest earlier step containing that value; <b>NLI variant</b> (same row): link instead to the earlier result that entails the step (DeBERTa-MNLI; best parent ≥ 0.3, or all, weighted). <b>Score:</b> 2 GCN layers (64 hidden), then a linear head and sigmoid, giving a confidence in [0, 1]. <b>Training:</b> 15 tasks; at test time only the run’s own graph is needed.</td></tr>
+  <tr><td class="n">5. Retry harness</td><td class="s">Bottom-row card (left)</td>
+    <td>A full section (§6) with a large flowchart and no stated status.</td>
+    <td>Reduced to a small text card, the same size as Limitations and Team, with no flowchart. States: implemented and tested end-to-end on τ²-bench Airline; a low score pops the reply and the agent regenerates (up to max_retries); <b>evaluation ongoing, no results yet</b>.</td></tr>
+  <tr><td class="n">6. Condense method variants</td><td class="s">§4, §7, §8</td>
+    <td>§4 had a four-item “Our methods” box. The §7 chart listed 17 methods. §8 had 5 findings plus a large “0.792” highlight box.</td>
+    <td>§4: one line, “Our variants: Targets NLI (best), GED, FGW · Edges typed, NLI · Models GCN, R-GCN, GAT.” §7 chart: <b>10 methods</b> in two panels (ours | baselines), with larger text. §8: <b>3 findings</b>: best 0.792 with no references vs. 0.766; the target matters most (0.681 → 0.782); meaningful edges help (0.789 / 0.792 vs. 0.522 all-to-all).</td></tr>
+</table>
+
+<h2>Supporting layout changes (to make room)</h2>
+<table>
+  <tr><th style="width:28%">Change</th><th style="width:22%">Where</th><th>Reason</th></tr>
+  <tr><td>Removed the header subtitle line</td><td>Header</td><td>It repeated the motivation that is now in §1.</td></tr>
+  <tr><td>Removed the “1 Run → 2 Graph → 3 Score → 4 Evaluate” strip</td><td>§4 “How it works”</td><td>Approaches A/B and §6 now explain these steps.</td></tr>
+  <tr><td>Merged Limitations and Next steps into one card</td><td>Bottom row (middle)</td><td>Same content (one domain/model; cross-domain test on Retail) in less space.</td></tr>
+  <tr><td>Rebalanced column widths and text sizes</td><td>Rows 1, 3, 4, 5</td><td>Everything fits on one 24 × 36 in page with no clipping, and the evidence (labels, case study, chart) gets larger text.</td></tr>
+</table>
+
+<div class="note"><b>Still to confirm before submission:</b> the labels box says the 2,857 labels were “hand-labelled by our team … then reviewed.” If they were AI-suggested and then corrected by the team, this wording should be updated.</div>
+</body>
+</html>

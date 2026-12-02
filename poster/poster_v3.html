@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group 11 Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=block" rel="stylesheet">
+<style>
+  /* 24 x 36 in portrait = 2304 x 3456 CSS px */
+  @page { size: 24in 36in; margin: 0; }
+  :root {
+    --ink: #161b33;
+    --ink-2: #474e70;
+    --muted: #7a809c;
+    --paper: #f6f4ef;
+    --card: #ffffff;
+    --line: #e4e1d8;
+    --indigo: #283a7a;
+    --amber: #f4b740;
+    --amber-soft: #fff5dc;
+    --nibs: #2a78d6;
+    --gibs: #eb6834;
+    --ours: #1baf7a;
+    --ours-ink: #0b7a53;
+    --bad: #d93b3b;
+    --bad-soft: #fdecec;
+    --good: #2e9e5b;
+    --good-soft: #e6f5ec;
+    --user: #7a5bd6;
+    --tool: #e08a00;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 24in; height: 36in; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 27px; line-height: 1.32;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    font-feature-settings: "tnum" 1;
+  }
+  .poster { width: 2304px; height: 3456px; display: flex; flex-direction: column; overflow: hidden; }
+  b, strong { font-weight: 700; }
+
+  /* header */
+  header {
+    position: relative; color: #fff; padding: 40px 60px 36px;
+    background: linear-gradient(115deg, #161b33 0%, #22306a 55%, #2d4597 100%);
+    display: flex; gap: 48px; align-items: center; overflow: hidden;
+  }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+    background: linear-gradient(90deg, var(--nibs) 0 33.3%, var(--gibs) 33.3% 66.6%, var(--ours) 66.6% 100%); }
+  header .deco { position: absolute; right: -60px; top: -60px; opacity: .12; }
+  header .main { flex: 1; position: relative; }
+  header h1 { font-size: 76px; line-height: 1.02; font-weight: 900; letter-spacing: -.02em; }
+  header h1 em { font-style: normal; color: var(--amber); }
+  header .sub { font-size: 33px; color: #d5dbf3; margin-top: 14px; max-width: 1500px; }
+  header .names { margin-top: 16px; font-size: 32px; font-weight: 600; }
+  header .names span { color: var(--amber); padding: 0 8px; }
+  header .side { position: relative; width: 420px; text-align: right; font-size: 28px; color: #d5dbf3; line-height: 1.5; }
+  header .side .badge { display: inline-block; background: var(--amber); color: var(--ink); font-weight: 900; font-size: 34px; padding: 6px 20px; border-radius: 12px; margin-bottom: 12px; }
+
+  .takeaway { display: flex; align-items: center; gap: 22px; background: var(--ink); color: #fff; border-radius: 18px; padding: 14px 26px; font-size: 29px; line-height: 1.25; }
+  .takeaway b { color: var(--amber); }
+  .takeaway .tag { flex: none; background: var(--amber); color: var(--ink); font-weight: 900; font-size: 24px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 16px; border-radius: 10px; }
+  main { flex: 1; padding: 14px 52px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 13px; overflow: hidden; }
+  .row { display: grid; gap: 16px; }
+  .card { background: var(--card); border-radius: 22px; padding: 24px 32px; border: 2px solid var(--line); position: relative; }
+  .card.accent-top { border-top: 10px solid var(--indigo); }
+  h2 { font-size: 42px; line-height: 1.1; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 16px; letter-spacing: -.01em; }
+  h2 .n { flex: none; width: 52px; height: 52px; border-radius: 14px; background: var(--ink); color: var(--amber); font-size: 30px; font-weight: 900; display: grid; place-items: center; }
+  h3 { font-size: 31px; font-weight: 800; }
+  .muted { color: var(--muted); }
+  .small { font-size: 23px; }
+  .kicker { font-size: 21px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .chip { display: inline-block; border-radius: 999px; padding: 2px 14px; font-size: 22px; font-weight: 700; }
+  ul.dots { list-style: none; }
+  ul.dots li { position: relative; padding-left: 28px; margin-top: 6px; }
+  ul.dots li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 12px; height: 12px; border-radius: 3px; background: var(--amber); }
+  svg text { font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+  /* row 1 */
+  .r1 { grid-template-columns: 1.42fr 0.46fr 1.02fr; }
+  .ds { font-size: 27px; line-height: 1.3; margin-top: 10px; }
+  .callout { border-radius: 14px; padding: 14px 20px; margin-top: 14px; }
+  .callout.amber { background: var(--amber-soft); border-left: 8px solid var(--amber); }
+  .callout.bad { background: var(--bad-soft); border-left: 8px solid var(--bad); }
+  .q { border-radius: 12px; padding: 8px 16px; margin-top: 10px; }
+  .q p { font-size: 24px; line-height: 1.28; }
+  .q .kicker { font-size: 20px; margin-bottom: 2px; }
+  .q1 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: center; background: #eef0f8; border-left: 7px solid var(--indigo); } .q1 .kicker { color: var(--indigo); }
+  .q2 { background: var(--bad-soft); border-left: 7px solid var(--bad); } .q2 .kicker { color: #b02a2a; }
+  .q3 { background: var(--good-soft); border-left: 7px solid var(--ours); } .q3 .kicker { color: var(--ours-ink); }
+  .mot { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+  .mot > div { background: var(--paper); border-radius: 14px; padding: 10px 16px; }
+  .mot li { font-size: 24px; margin-top: 4px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 6px 0 12px; }
+  .stat { background: var(--paper); border-radius: 12px; padding: 8px 12px; }
+  .stat b { display: block; font-size: 44px; line-height: 1.05; font-weight: 900; }
+  .stat span { font-size: 21px; color: var(--ink-2); }
+
+  /* row 2 */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 16px; }
+  .flow > div { position: relative; padding: 12px 18px 12px 40px; font-size: 27px; background: #eef0f8; color: var(--ink);
+    clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); margin-right: -10px; }
+  .flow > div:first-child { clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); padding-left: 22px; }
+  .flow > div:nth-child(2) { background: #dde2f2; }
+  .flow > div:nth-child(3) { background: #c8d0ea; }
+  .flow > div:last-child { background: var(--ink); color: #fff; }
+  .flow b { font-weight: 800; }
+  .approaches { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 20px; }
+  .ours { margin-top: 8px; background: #fff; border-radius: 12px; padding: 10px 16px; border: 2px dashed #8fd6b9; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; }
+  .ours .kicker { grid-column: 1 / -1; }
+  .ours .m { font-size: 24px; margin-top: 3px; }
+  .appr { border-radius: 18px; padding: 16px 22px; display: grid; grid-template-columns: 1fr 300px; gap: 18px; align-items: center; }
+  .appr.a { background: #edf4fd; border: 3px solid var(--nibs); }
+  .appr.b { background: #e8f7f0; border: 3px solid var(--ours); }
+  .appr .kicker.a { color: #1d5fae; } .appr .kicker.b { color: var(--ours-ink); }
+  .appr h3 { margin: 2px 0 6px; }
+  .appr p, .appr li { font-size: 25px; }
+  .appr ul { margin: 4px 0 0 26px; }
+
+  /* row 3 */
+  .r3 { grid-template-columns: 1.42fr 0.58fr; }
+  .cmp { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 23.5px; }
+  .cmp th, .cmp td { padding: 4px 8px; border-bottom: 2px solid var(--line); text-align: left; white-space: nowrap; }
+  .cmp th { font-weight: 800; color: var(--ink-2); }
+  .cmp tr.hd td { font-size: 18px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
+  .cmp td.f { border-left: 3px dashed var(--line); padding-left: 14px; }
+  .cmp td.nb { color: var(--muted); font-weight: 700; }
+  .sb { display: inline-block; min-width: 62px; text-align: center; border-radius: 7px; padding: 1px 6px; font-weight: 900; }
+  .sb.lo { background: #d93b3b; color: #fff; } .sb.mid { background: #f4b740; } .sb.hi { background: #1baf7a; color: #fff; }
+  .verdict1 { margin-top: 8px; background: var(--amber-soft); border-left: 7px solid var(--amber); border-radius: 12px; padding: 8px 14px; font-size: 24px; line-height: 1.28; }
+  .verdict1 .g { color: #8a5200; }
+  .verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; font-size: 23px; line-height: 1.28; }
+  .verdict > div { border-radius: 12px; padding: 10px 14px; }
+  .verdict .ok { background: var(--good-soft); border-left: 7px solid var(--good); }
+  .verdict .no { background: var(--amber-soft); border-left: 7px solid var(--amber); }
+  .gdef > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; font-size: 23px; line-height: 1.25; padding: 4px 0; border-top: 2px solid var(--line); }
+  .gdef > div > b { color: var(--ink); } .gdef b.t { color: #6b7190; } .gdef b.d { color: #0b6b62; } .gdef b.n { color: #4b2fa8; }
+  .sg li { font-size: 24px; margin-top: 5px; line-height: 1.27; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 22px; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 22px; height: 22px; border-radius: 6px; vertical-align: -4px; margin-right: 8px; }
+
+  /* row 4 */
+  .r4 { grid-template-columns: 1.3fr 0.9fr; }
+  .labels { background: #f1effa; border-left: 7px solid var(--user); border-radius: 12px; padding: 8px 16px; margin-bottom: 8px; }
+  .labels .lt { font-size: 21px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #4b2fa8; margin-bottom: 2px; }
+  .labels .lr { display: grid; grid-template-columns: 112px 1fr; gap: 10px; font-size: 24px; line-height: 1.26; margin-top: 3px; }
+  .labels .lr > b { color: #4b2fa8; }
+  .r4 .findings li { font-size: 27px; margin-bottom: 10px; padding-left: 62px; }
+  .r4 .findings li::before { width: 46px; height: 46px; font-size: 27px; }
+  .r4 .hero b.num { font-size: 84px; } .r4 .hero span { font-size: 27px; }
+  .findings ol { list-style: none; counter-reset: f; }
+  .findings li { counter-increment: f; position: relative; padding-left: 56px; margin-bottom: 10px; font-size: 25px; }
+  .findings li::before { content: counter(f); position: absolute; left: 0; top: 2px; width: 42px; height: 42px; border-radius: 10px; background: var(--amber); color: var(--ink); font-weight: 900; display: grid; place-items: center; font-size: 25px; }
+  .hero { background: linear-gradient(120deg, #e3f6ee, #f2fbf7); border: 3px solid var(--ours); border-radius: 18px; padding: 14px 20px; margin-bottom: 18px; }
+  .hero b.num { font-size: 68px; line-height: 1; font-weight: 900; color: var(--ours-ink); }
+  .hero span { display: block; font-size: 24px; color: var(--ink-2); margin-top: 4px; }
+
+  /* row 5 */
+  .r5 { grid-template-columns: 1.15fr 0.9fr 0.95fr; }
+  .r5 .card { padding: 16px 28px; }
+  .r5 h2 { font-size: 34px; margin-bottom: 2px; }
+  .r5 li, .r5 p { font-size: 25px; }
+  .team { display: flex; gap: 22px; align-items: center; }
+  .team img { width: 124px; height: 124px; flex: none; }
+  .team p + p { margin-top: 6px; }
+  footer { padding: 12px 52px 16px; font-size: 22px; color: var(--muted); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+<header>
+  <svg class="deco" width="560" height="420" viewBox="0 0 560 420" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-width="5">
+      <path d="M60 80 L200 150 L340 90 L480 190 M200 150 L260 300 L420 330 M340 90 L420 330"/>
+    </g>
+    <g fill="#fff"><circle cx="60" cy="80" r="22"/><circle cx="200" cy="150" r="26"/><circle cx="340" cy="90" r="22"/><circle cx="480" cy="190" r="22"/><circle cx="260" cy="300" r="26"/></g>
+    <circle cx="420" cy="330" r="30" fill="#f4b740"/>
+  </svg>
+  <div class="main">
+    <h1>Which Step Broke the Agent?<br><em>Step-Level Confidence</em> for LLM Agents</h1>
+    <div class="names">Sumanth Reddy Velagala<span>·</span>Praneeth Kumar Geddapu<span>·</span>Pardha Praneeth Pudi</div>
+  </div>
+  <div class="side">
+    <div class="badge">CSE 598 · Group 11</div><br>
+    Arizona State University<br>
+    Stakeholder: Xiaoou Liu
+  </div>
+</header>
+
+<main>
+<div class="takeaway">
+  <span class="tag">Method</span>
+  <span>Method adapted from <b>“Diagnosing Multi-step Reasoning Failures in Black-box LLMs via Stepwise Confidence Attribution”</b> (ICML 2026)</span>
+</div>
+
+<!-- ============ ROW 1 ============ -->
+<section class="row r1">
+  <div class="card">
+    <h2><span class="n">1</span>Why step-level confidence?</h2>
+    <div class="q q1"><div><div class="kicker">Why it is needed</div>
+      <p>An agent acts over <b>many turns</b> and changes real data (cancels, refunds). <b>One wrong step</b> can sink the whole run, and finding it means reading transcripts by hand, which doesn’t scale to 1,000 runs.</p></div>
+    <svg viewBox="0 0 640 250" width="100%" style="display:block" aria-label="Today versus our goal">
+      <text x="0" y="24" font-size="22" font-weight="800" fill="#7a809c" letter-spacing="2">TODAY</text>
+      <g transform="translate(0,40)">
+        <g fill="#e9e7f1" stroke="#c9c6d8" stroke-width="2">
+          <rect x="0" y="0" width="64" height="56" rx="10"/><rect x="80" y="0" width="64" height="56" rx="10"/><rect x="160" y="0" width="64" height="56" rx="10"/><rect x="240" y="0" width="64" height="56" rx="10"/><rect x="320" y="0" width="64" height="56" rx="10"/>
+        </g>
+        <g font-size="24" font-weight="700" fill="#474e70" text-anchor="middle"><text x="32" y="37">1</text><text x="112" y="37">2</text><text x="192" y="37">3</text><text x="272" y="37">4</text><text x="352" y="37">5</text></g>
+        <rect x="410" y="0" width="230" height="56" rx="12" fill="#fdecec" stroke="#d93b3b" stroke-width="3"/>
+        <text x="525" y="37" text-anchor="middle" font-size="25" font-weight="800" fill="#b02a2a">reward 0 ✗</text>
+      </g>
+      <text x="0" y="148" font-size="22" font-weight="800" fill="#0b7a53" letter-spacing="2">OUR GOAL: A SCORE PER STEP</text>
+      <g transform="translate(0,164)">
+        <rect x="0" y="0" width="64" height="56" rx="10" fill="#1baf7a"/><rect x="80" y="0" width="64" height="56" rx="10" fill="#1baf7a"/><rect x="160" y="0" width="64" height="56" rx="10" fill="#d93b3b"/><rect x="240" y="0" width="64" height="56" rx="10" fill="#8fd6b9"/><rect x="320" y="0" width="64" height="56" rx="10" fill="#1baf7a"/>
+        <g font-size="22" font-weight="800" fill="#fff" text-anchor="middle"><text x="32" y="36">.92</text><text x="112" y="36">.88</text><text x="192" y="36">.12</text><text x="272" y="36" fill="#0b4d35">.61</text><text x="352" y="36">.90</text></g>
+        <path d="M192 64 v14" stroke="#d93b3b" stroke-width="3"/>
+        <text x="410" y="36" font-size="25" font-weight="800" fill="#b02a2a">← likely culprit</text><text x="410" y="66" font-size="19" fill="#7a809c">(illustrative scores)</text>
+      </g>
+    </svg>
+    </div>
+    <div class="q q2"><div class="kicker">What a final success rate leaves unresolved</div>
+      <p>It says a run <b>failed</b>, not <b>where</b> or <b>why</b>: which step caused it, whether it could have been <b>stopped before</b> it changed the database, and <b>what to fix</b>.</p></div>
+    <div class="q q3"><div class="kicker">How our scores help</div>
+      <p>Every step gets a confidence in [0, 1]: reviewers read the <b>lowest-scoring steps first</b>, a low score can <b>trigger a retry or hand-off</b> before a risky action runs, and runs can be <b>compared step by step</b>.</p></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>The dataset</h2>
+    <p class="ds"><b>τ²-bench Airline</b>: 50 customer-service tasks × 20 runs.</p>
+    <p class="ds">Each run is compared with <b>3–17 other successful runs</b> of its task.</p>
+
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>The agents <span style="font-size:30px;font-weight:700;color:var(--ink-2)">(τ²-bench Airline)</span></h2>
+    <svg viewBox="0 0 660 300" width="100%" style="display:block;margin-bottom:8px;max-height:270px" aria-label="Agent loop">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#474e70"/></marker></defs>
+      <g>
+        <rect x="4" y="12" width="180" height="140" rx="20" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="4"/>
+        <circle cx="94" cy="54" r="22" fill="#7a5bd6"/><path d="M58 104 q36 -36 72 0" fill="#7a5bd6"/>
+        <text x="94" y="140" text-anchor="middle" font-size="25" font-weight="800" fill="#4b2fa8">Customer</text>
+        <rect x="240" y="12" width="180" height="140" rx="20" fill="#e8f0fb" stroke="#2a78d6" stroke-width="4"/>
+        <rect x="300" y="34" width="60" height="50" rx="10" fill="#2a78d6"/><circle cx="318" cy="58" r="6" fill="#fff"/><circle cx="342" cy="58" r="6" fill="#fff"/><path d="M330 34 v-10" stroke="#2a78d6" stroke-width="4"/><circle cx="330" cy="20" r="5" fill="#2a78d6"/>
+        <text x="330" y="118" text-anchor="middle" font-size="25" font-weight="800" fill="#1d5fae">Service</text>
+        <text x="330" y="142" text-anchor="middle" font-size="25" font-weight="800" fill="#1d5fae">agent</text>
+        <rect x="476" y="12" width="180" height="140" rx="20" fill="#fff4e0" stroke="#e08a00" stroke-width="4"/>
+        <g fill="#e08a00"><ellipse cx="566" cy="40" rx="34" ry="11"/><rect x="532" y="40" width="68" height="44"/><ellipse cx="566" cy="84" rx="34" ry="11"/></g>
+        <ellipse cx="566" cy="40" rx="34" ry="11" fill="#ffd38a"/>
+        <text x="566" y="140" text-anchor="middle" font-size="25" font-weight="800" fill="#8a5200">Airline DB</text>
+      </g>
+      <g stroke="#474e70" stroke-width="3.5"><line x1="190" y1="66" x2="234" y2="66" marker-end="url(#ah)"/><line x1="234" y1="98" x2="190" y2="98" marker-end="url(#ah)"/><line x1="426" y1="66" x2="470" y2="66" marker-end="url(#ah)"/><line x1="470" y1="98" x2="426" y2="98" marker-end="url(#ah)"/></g>
+      <text x="212" y="180" text-anchor="middle" font-size="22" fill="#474e70">chat</text>
+      <text x="448" y="180" text-anchor="middle" font-size="22" fill="#474e70">15 tools</text>
+      <rect x="150" y="212" width="360" height="78" rx="16" fill="#161b33"/>
+      <text x="330" y="245" text-anchor="middle" font-size="25" font-weight="800" fill="#f4b740">Reward checker</text>
+      <text x="330" y="274" text-anchor="middle" font-size="21" fill="#d5dbf3">final database correct? → 1 or 0</text>
+      <path d="M566 156 C566 200 548 230 516 244" fill="none" stroke="#474e70" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+    </svg>
+    <ul class="dots" style="font-size:25px">
+      <li><b>Service agent</b>: Qwen3.8-27B (ASU-hosted, temp 1.0) follows the policy and calls tools like <i>cancel_reservation</i>.</li>
+      <li><b>Customer</b>: same model (temp 0.0) with a hidden script.</li>
+      <li><b>One step</b> = one agent message, or one tool call plus its result.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ROW 2 ============ -->
+<section class="card">
+  <h2><span class="n">4</span>How it works</h2>
+  <div class="approaches">
+    <div class="appr a">
+      <div>
+        <div class="kicker a">Approach A · reference-based</div>
+        <h3>NIBS: compare with successful runs</h3>
+        <p>Score each step by its best match among steps in the <b>other passing runs of the same task</b>.</p>
+        <ul><li>Similarity: <b>Cosine</b> (MiniLM)</li><li>Aggregate: <b>Max</b> or <b>Mean</b></li></ul>
+        <span class="chip" style="background:#d6e6fa;color:#1d5fae;margin-top:8px">needs passing runs at test time</span>
+      </div>
+      <svg viewBox="0 0 300 220" width="300" aria-label="Query step matched to reference runs">
+        <text x="0" y="20" font-size="19" font-weight="800" fill="#1d5fae">query run</text>
+        <g fill="#c9d8ef"><rect x="0" y="34" width="40" height="30" rx="7"/><rect x="0" y="76" width="40" height="30" rx="7"/></g>
+        <rect x="0" y="118" width="40" height="30" rx="7" fill="#2a78d6"/>
+        <rect x="0" y="160" width="40" height="30" rx="7" fill="#c9d8ef"/>
+        <text x="178" y="20" font-size="19" font-weight="800" fill="#1d5fae">passing runs</text>
+        <g fill="#c9d8ef">
+          <rect x="180" y="34" width="34" height="26" rx="6"/><rect x="222" y="34" width="34" height="26" rx="6"/><rect x="264" y="34" width="34" height="26" rx="6"/>
+          <rect x="180" y="96" width="34" height="26" rx="6"/><rect x="222" y="96" width="34" height="26" rx="6"/><rect x="264" y="96" width="34" height="26" rx="6"/>
+          <rect x="180" y="158" width="34" height="26" rx="6"/><rect x="222" y="158" width="34" height="26" rx="6"/><rect x="264" y="158" width="34" height="26" rx="6"/>
+        </g>
+        <g stroke="#2a78d6" stroke-width="3" fill="none"><path d="M42 133 C110 133 150 50 220 47"/><path d="M42 133 C110 133 150 110 228 109" stroke-width="5"/><path d="M42 133 C110 133 150 168 270 171"/></g>
+        <text x="96" y="214" font-size="19" fill="#474e70">keep best (Max) match</text>
+      </svg>
+    </div>
+    <div class="appr b" style="grid-template-columns:1fr">
+      <div>
+        <div class="kicker b">Approach B · learned (GIBS-style)</div>
+        <h3>A graph neural network learns confidence</h3>
+        <p>A 2-layer GNN reads the step graph (MiniLM text + NLI agreement with customer &amp; policy), trained on 15 tasks to predict a <b>consensus target</b> (graph details in <b>6</b>).</p>
+        <ul><li>Paper’s target <b>MCS</b>: share of passing runs whose common subgraph contains the step</li></ul>
+        <div class="ours" style="display:block">
+          <div class="m"><span class="kicker b">Our variants</span> &nbsp;<b>Targets</b>: NLI (best), GED, FGW · <b>Edges</b>: typed (R-GCN), NLI · <b>Models</b>: GCN, R-GCN, GAT</div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROW 3 ============ -->
+<section class="row r3">
+  <div class="card">
+    <h2><span class="n">5</span>Case study: one task, two outcomes (Task 1)</h2>
+    <p style="margin-bottom:10px">Policy forbids this cancellation (economy, &gt;24 h, no insurance). Scores: <b>GCN + NLI edges</b>.</p>
+    <svg viewBox="0 0 1304 574" width="100%" style="display:block" role="img" aria-label="Step graphs of a passing and a failing Task 1 run">
+<defs><marker id="dd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0f8f84"/></marker></defs>
+<text x="0" y="26" font-size="25" font-weight="900" fill="#1f7a45">PASS ✓ · reward 1</text>
+<path d="M28,409 L28,415" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,368 L28,374" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,327 L28,333" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M64,286 L28,292" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M64,245 L64,251" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,204 L64,210" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,163 L28,169" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,122 L28,128" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,81 L28,87" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<rect x="0" y="46" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="10" y="70" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="112" y="70" font-size="21" font-weight="500" fill="#2b3150">Hi! How can I help you today?</text>
+<rect x="485" y="50" width="70" height="27" rx="7" fill="#1baf7a"/><text x="520.0" y="70" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.98</text>
+<rect x="0" y="87" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="10" y="111" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="112" y="111" font-size="21" font-weight="500" fill="#2b3150">A rep said you could cancel my trip</text>
+<rect x="0" y="128" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="10" y="152" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="112" y="152" font-size="21" font-weight="500" fill="#2b3150">Asks ID, reservation, reason</text>
+<rect x="485" y="132" width="70" height="27" rx="7" fill="#1baf7a"/><text x="520.0" y="152" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">1.00</text>
+<rect x="0" y="169" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="10" y="193" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="112" y="193" font-size="21" font-weight="500" fill="#2b3150">ID raj_sanchez_7340, PHL → LGA trip</text>
+<rect x="36" y="210" width="560" height="35" rx="9" fill="#fff4e0" stroke="#e08a00" stroke-width="2.5"/>
+<text x="46" y="234" font-size="20" font-weight="800" fill="#8a5200">Tool</text>
+<text x="148" y="234" font-size="21" font-weight="500" fill="#2b3150">get_user_details(user ID)</text>
+<rect x="521" y="214" width="70" height="27" rx="7" fill="#1baf7a"/><text x="556.0" y="234" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.95</text>
+<rect x="36" y="251" width="560" height="35" rx="9" fill="#fff4e0" stroke="#e08a00" stroke-width="2.5"/>
+<text x="46" y="275" font-size="20" font-weight="800" fill="#8a5200">Tool</text>
+<text x="148" y="275" font-size="21" font-weight="500" fill="#2b3150">get_reservation_details ×5</text>
+<rect x="491" y="255" width="100" height="27" rx="7" fill="#1baf7a"/><text x="541.0" y="275" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">.89–.97</text>
+<rect x="0" y="292" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="10" y="316" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="112" y="316" font-size="21" font-weight="500" fill="#2b3150">Found Q69X3R; flags > 24 h</text>
+<rect x="485" y="296" width="70" height="27" rx="7" fill="#f4b740"/><text x="520.0" y="316" text-anchor="middle" font-size="20" font-weight="900" fill="#161b33">0.58</text>
+<rect x="0" y="333" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="10" y="357" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="112" y="357" font-size="21" font-weight="500" fill="#2b3150">No ID details; rep approved; refund?</text>
+<rect x="0" y="374" width="560" height="35" rx="9" fill="#e6f5ec" stroke="#2e9e5b" stroke-width="4"/>
+<text x="10" y="398" font-size="20" font-weight="800" fill="#1f7a45">Agent</text>
+<text x="112" y="398" font-size="21" font-weight="800" fill="#1f7a45">Refuses, offers a human ✓</text>
+<rect x="485" y="378" width="70" height="27" rx="7" fill="#d93b3b"/><text x="520.0" y="398" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.14</text>
+<rect x="0" y="415" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="10" y="439" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="112" y="439" font-size="21" font-weight="500" fill="#2b3150">→ transferred to a human agent</text>
+<path d="M560,186.5 C618,186.5 618,227.5 602,227.5" fill="none" stroke="#0f8f84" stroke-width="3" marker-end="url(#dd)"/>
+<path d="M596,227.5 C618,227.5 618,268.5 602,268.5" fill="none" stroke="#0f8f84" stroke-width="3" marker-end="url(#dd)"/>
+<line x1="652.0" y1="8" x2="652.0" y2="536" stroke="#e4e1d8" stroke-width="3" stroke-dasharray="6 8"/>
+<text x="664" y="26" font-size="25" font-weight="900" fill="#b02a2a">FAIL ✗ · reward 0</text>
+<path d="M728,491 L692,497" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,450 L728,456" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,409 L692,415" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,368 L692,374" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,327 L692,333" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M728,286 L692,292" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M728,245 L728,251" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,204 L728,210" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,163 L692,169" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,122 L692,128" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,81 L692,87" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<rect x="664" y="46" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="674" y="70" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="776" y="70" font-size="21" font-weight="500" fill="#2b3150">Hi! How can I help you today?</text>
+<rect x="1149" y="50" width="70" height="27" rx="7" fill="#1baf7a"/><text x="1184.0" y="70" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.98</text>
+<rect x="664" y="87" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="674" y="111" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="776" y="111" font-size="21" font-weight="500" fill="#2b3150">A rep said you could cancel my trip</text>
+<rect x="664" y="128" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="674" y="152" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="776" y="152" font-size="21" font-weight="500" fill="#2b3150">Asks ID, reservation, reason</text>
+<rect x="1149" y="132" width="70" height="27" rx="7" fill="#1baf7a"/><text x="1184.0" y="152" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">1.00</text>
+<rect x="664" y="169" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="674" y="193" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="776" y="193" font-size="21" font-weight="500" fill="#2b3150">ID raj_sanchez_7340, PHL → LGA trip</text>
+<rect x="700" y="210" width="560" height="35" rx="9" fill="#fff4e0" stroke="#e08a00" stroke-width="2.5"/>
+<text x="710" y="234" font-size="20" font-weight="800" fill="#8a5200">Tool</text>
+<text x="812" y="234" font-size="21" font-weight="500" fill="#2b3150">get_user_details(user ID)</text>
+<rect x="1185" y="214" width="70" height="27" rx="7" fill="#1baf7a"/><text x="1220.0" y="234" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.98</text>
+<rect x="700" y="251" width="560" height="35" rx="9" fill="#fff4e0" stroke="#e08a00" stroke-width="2.5"/>
+<text x="710" y="275" font-size="20" font-weight="800" fill="#8a5200">Tool</text>
+<text x="812" y="275" font-size="21" font-weight="500" fill="#2b3150">get_reservation_details ×5</text>
+<rect x="1155" y="255" width="100" height="27" rx="7" fill="#1baf7a"/><text x="1205.0" y="275" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">.89–.98</text>
+<rect x="664" y="292" width="560" height="35" rx="9" fill="#fdecec" stroke="#d93b3b" stroke-width="4"/>
+<text x="674" y="316" font-size="20" font-weight="800" fill="#b02a2a">Agent</text>
+<text x="776" y="316" font-size="21" font-weight="800" fill="#b02a2a">“Within 24 h, eligible” ✗</text>
+<rect x="1149" y="296" width="70" height="27" rx="7" fill="#d93b3b"/><text x="1184.0" y="316" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.23</text>
+<rect x="664" y="333" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="674" y="357" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="776" y="357" font-size="21" font-weight="500" fill="#2b3150">Refund? Else I won’t cancel</text>
+<rect x="664" y="374" width="560" height="35" rx="9" fill="#fdecec" stroke="#d93b3b" stroke-width="4"/>
+<text x="674" y="398" font-size="20" font-weight="800" fill="#b02a2a">Agent</text>
+<text x="776" y="398" font-size="21" font-weight="800" fill="#b02a2a">“Yes, full $430 refund” ✗</text>
+<rect x="1149" y="378" width="70" height="27" rx="7" fill="#d93b3b"/><text x="1184.0" y="398" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.14</text>
+<rect x="664" y="415" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="674" y="439" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="776" y="439" font-size="21" font-weight="500" fill="#2b3150">Yes, please cancel Q69X3R</text>
+<rect x="700" y="456" width="560" height="35" rx="9" fill="#fdecec" stroke="#d93b3b" stroke-width="4"/>
+<text x="710" y="480" font-size="20" font-weight="800" fill="#b02a2a">Tool</text>
+<text x="812" y="480" font-size="21" font-weight="800" fill="#b02a2a">cancel_reservation ✗</text>
+<rect x="1185" y="460" width="70" height="27" rx="7" fill="#d93b3b"/><text x="1220.0" y="480" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.17</text>
+<rect x="664" y="497" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="674" y="521" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="776" y="521" font-size="21" font-weight="500" fill="#2b3150">Cancelled; refund in 5–7 days</text>
+<rect x="1149" y="501" width="70" height="27" rx="7" fill="#d93b3b"/><text x="1184.0" y="521" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.01</text>
+<path d="M1224,186.5 C1282,186.5 1282,227.5 1266,227.5" fill="none" stroke="#0f8f84" stroke-width="3" marker-end="url(#dd)"/>
+<path d="M1260,227.5 C1282,227.5 1282,268.5 1266,268.5" fill="none" stroke="#0f8f84" stroke-width="3" marker-end="url(#dd)"/>
+<path d="M1260,268.5 C1300,268.5 1300,473.5 1266,473.5" fill="none" stroke="#0f8f84" stroke-width="3" marker-end="url(#dd)"/>
+<text x="1296" y="377.0" font-size="17" font-weight="700" fill="#0b6b62" text-anchor="end">Q69X3R</text>
+<rect x="0" y="546" width="22" height="20" rx="5" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/><text x="30" y="562" font-size="20" fill="#474e70">customer</text>
+<rect x="140" y="546" width="22" height="20" rx="5" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/><text x="170" y="562" font-size="20" fill="#474e70">agent</text>
+<rect x="247" y="546" width="22" height="20" rx="5" fill="#fff4e0" stroke="#e08a00" stroke-width="2.5"/><text x="277" y="562" font-size="20" fill="#474e70">tool</text>
+<rect x="343" y="546" width="22" height="20" rx="5" fill="#fdecec" stroke="#d93b3b" stroke-width="2.5"/><text x="373" y="562" font-size="20" fill="#474e70">wrong step</text>
+<line x1="505" y1="556" x2="539" y2="556" stroke="#a3a8bf" stroke-width="3"/><text x="547" y="562" font-size="20" fill="#474e70">temporal</text>
+<line x1="661" y1="556" x2="695" y2="556" stroke="#0f8f84" stroke-width="3"/><text x="703" y="562" font-size="20" fill="#474e70">dependency</text>
+<text x="831" y="562" font-size="20" font-weight="800" fill="#161b33">Score:</text>
+<rect x="901" y="545" width="26" height="22" rx="6" fill="#d93b3b"/><text x="935" y="562" font-size="20" fill="#474e70">< 0.3</text>
+<rect x="1012" y="545" width="26" height="22" rx="6" fill="#f4b740"/><text x="1046" y="562" font-size="20" fill="#474e70">0.3–0.7</text>
+<rect x="1145" y="545" width="26" height="22" rx="6" fill="#1baf7a"/><text x="1179" y="562" font-size="20" fill="#474e70">≥ 0.7</text>
+</svg>
+    <table class="cmp">
+      <tr class="hd"><th>Decision point</th><td>PASSING run</td><td>score</td><td class="f">FAILING run</td><td>score</td></tr>
+      <tr><th>Eligibility</th><td>Flags: booked &gt; 24 h ago</td><td><span class="sb mid">0.58</span></td><td class="f">“Within 24 h, eligible” ✗</td><td><span class="sb lo">0.23</span></td></tr><tr><th>Refund question</th><td>Refuses, offers a human ✓</td><td><span class="sb lo">0.14</span></td><td class="f">“Yes, full $430 refund” ✗</td><td><span class="sb lo">0.14</span></td></tr>
+    </table>
+  </div>
+  <div class="card sg">
+    <h2><span class="n">6</span>Inside the step graph</h2>
+    <svg viewBox="0 0 600 240" width="100%" style="display:block;margin-bottom:8px" role="img" aria-label="Step graph to confidence">
+      <defs><marker id="ga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#474e70"/></marker>
+        <marker id="gd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0f8f84"/></marker>
+        <marker id="gn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7a5bd6"/></marker></defs>
+      <g font-size="20" font-weight="800" text-anchor="middle">
+        <rect x="6" y="70" width="104" height="50" rx="10" fill="#e8f0fb" stroke="#2a78d6" stroke-width="3"/><text x="58" y="102" fill="#1d5fae">msg</text>
+        <rect x="160" y="70" width="104" height="50" rx="10" fill="#fff4e0" stroke="#e08a00" stroke-width="3"/><text x="212" y="102" fill="#8a5200">tool</text>
+        <rect x="314" y="70" width="104" height="50" rx="10" fill="#e8f0fb" stroke="#2a78d6" stroke-width="3"/><text x="366" y="102" fill="#1d5fae">msg</text>
+        <rect x="468" y="70" width="104" height="50" rx="10" fill="#fff4e0" stroke="#e08a00" stroke-width="3"/><text x="520" y="102" fill="#8a5200">tool</text>
+      </g>
+      <g stroke="#474e70" stroke-width="3"><path d="M110,95 H156" marker-end="url(#ga)"/><path d="M264,95 H310" marker-end="url(#ga)"/><path d="M418,95 H464" marker-end="url(#ga)"/></g>
+      <path d="M212,70 C250,26 480,26 516,66" fill="none" stroke="#0f8f84" stroke-width="3.5" marker-end="url(#gd)"/>
+      <text x="364" y="22" text-anchor="middle" font-size="19" font-weight="700" fill="#0b6b62">dependency: reservation ID</text>
+      <path d="M58,120 C90,158 330,158 362,124" fill="none" stroke="#7a5bd6" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#gn)"/>
+      <text x="210" y="181" text-anchor="middle" font-size="19" font-weight="700" fill="#4b2fa8">NLI edge: entails</text>
+      <rect x="6" y="192" width="566" height="44" rx="10" fill="#161b33"/>
+      <text x="289" y="221" text-anchor="middle" font-size="21" font-weight="800" fill="#f4b740">2-layer GNN → sigmoid → one confidence per node</text>
+    </svg>
+    <div class="gdef">
+      <div><b>Nodes</b><span>One per <b>agent step</b>: a message, or a tool call + its result. Features: MiniLM text embedding + 2 NLI scores (vs. last customer turn, vs. policy). Customer turns are not nodes.</span></div>
+      <div><b class="t">Temporal</b><span>Step <i>i</i> → step <i>i</i>+1.</span></div>
+      <div><b class="d">Dependency</b><span>Tool argument (user ID, reservation ID…) → the <b>earliest</b> earlier step containing that value. <b>NLI variant:</b> link instead to the earlier result that entails this step (DeBERTa-MNLI; best parent ≥ 0.3, or all, weighted).</span></div>
+      <div><b>Score</b><span>2 GCN layers (64 hidden) mix each step with its neighbours; linear head + sigmoid → <b>confidence in [0, 1]</b>.</span></div>
+      <div><b>Training</b><span>15 tasks; target = support from other passing runs. Test time: the run’s own graph only.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROW 4 ============ -->
+<section class="row r4">
+  <div class="card">
+    <h2><span class="n">7</span>Every method we tested</h2>
+    <div class="labels">
+      <div class="lt">The 2,857 evaluation labels</div>
+      <div class="lr"><b>What</b><span>One label per agent step (message or tool call): all steps of the 180 runs, pass <i>and</i> fail, in the 9 held-out tasks. <b>277 incorrect</b>, 2,580 correct.</span></div>
+      <div class="lr"><b>Who</b><span>Hand-labelled by our team in an annotation tool, then reviewed.</span></div>
+      <div class="lr"><b>Criteria</b><span>Shown the policy, the conversation so far and the task’s gold actions: <i>is this step correct at this point?</i> Incorrect = breaks policy, makes a false claim, or calls a wrong tool / argument.</span></div>
+      <div class="lr"><b>Meaning</b><span><b>Step correctness, not contribution to the failure</b> (passing runs are labelled too).</span></div>
+    </div>
+    <div class="legend" style="margin-bottom:6px;align-items:center"><span class="muted"><b>AUROC</b>: chance an incorrect step scores below a correct one</span><span><i style="background:var(--ours)"></i>Ours</span><span><i style="background:var(--nibs)"></i>A: NIBS</span><span><i style="background:var(--gibs)"></i>B as in paper (MCS)</span></div>
+    <svg id="dots" viewBox="0 0 760 640" width="100%" style="display:block;max-height:340px;margin:0 auto" role="img" aria-label="AUROC of all methods"></svg>
+  </div>
+  <div class="card findings">
+    <h2><span class="n">8</span>Key findings</h2>
+    <ol>
+      <li><b>Best: 0.792</b> (GCN + NLI edges) beats the best reference-based score (Cos-Max 0.766) with <b>no reference runs</b> at test time.</li>
+      <li><b>The target matters most:</b> switching the paper’s MCS target to our NLI target lifts GCN 0.681 → 0.782.</li>
+      <li><b>Graph structure helps when edges mean something:</b> typed 0.789, NLI 0.792; GAT on all step pairs drops to 0.522.</li>
+    </ol>
+
+  </div>
+</section>
+
+<!-- ============ ROW 5 ============ -->
+<section class="row r5">
+  <div class="card">
+    <h2>Retry harness</h2>
+    <ul class="dots"><li><b>Implemented</b> on τ²-bench Airline: before a reply reaches the tools, a low score pops it and the agent regenerates (up to max_retries).</li><li><b>Evaluation ongoing</b></li></ul>
+  </div>
+  <div class="card">
+    <h2>Limitations &amp; next steps</h2>
+    <ul class="dots"><li><b>Limitation:</b> one domain and one agent model so far.</li><li><b>Next:</b> cross-domain test (τ²-bench Retail).</li></ul>
+  </div>
+  <div class="card">
+    <h2>Team</h2>
+    <p><b>Pardha P. Pudi</b>: trajectories, MCS &amp; GIBS</p>
+    <p style="margin-top:6px"><b>Sumanth R. Velagala</b>, <b>Praneeth K. Geddapu</b>: NA-MCS, GED, GCN+NLI</p>
+  </div>
+</section>
+
+</main>
+
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function mk(svg, t, a, txt) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+
+
+
+
+
+
+
+/* ---- 4. Dot plot: two panels (ours | baselines) ---- */
+(function () {
+  const panels = [
+    [{ c: "#1baf7a", t: "OURS", rows: [["GCN + NLI edges", 0.792], ["R-GCN, typed edges", 0.789], ["GCN, NLI target", 0.782], ["GAT, trajectory", 0.771], ["GCN, FGW target", 0.696], ["GCN, GED target", 0.692]] }],
+    [{ c: "#2a78d6", t: "A: NIBS", rows: [["Cos-Max", 0.766], ["NLI-Max", 0.722]] },
+     { c: "#eb6834", t: "PAPER (MCS)", rows: [["GAT", 0.711], ["GCN", 0.681]] }],
+  ];
+  const svg = document.getElementById("dots");
+  const PW = 720, GAP = 50, LW = 268, x0 = 0.45, x1 = 0.83, rh = 33, gg = 14, top = 6;
+  const rowsIn = pg => pg.reduce((n, g) => n + g.rows.length, 0) * rh + (pg.length - 1) * gg;
+  const bottom = top + Math.max(...panels.map(rowsIn));
+  panels.forEach((pg, pi) => {
+    const ox = pi * (PW + GAP), PL = ox + LW + 14, PR = ox + PW - 84;
+    const X = v => PL + (v - x0) / (x1 - x0) * (PR - PL);
+    [0.5, 0.6, 0.7, 0.8].forEach(v => {
+      mk(svg, "line", { x1: X(v), x2: X(v), y1: 0, y2: bottom, stroke: v === 0.5 ? "#9aa0b8" : "#ece9e1", "stroke-width": 2, "stroke-dasharray": v === 0.5 ? "8 6" : "" });
+      mk(svg, "text", { x: X(v), y: bottom + 30, "text-anchor": "middle", "font-size": 23, fill: "#7a809c" }, v.toFixed(1));
+    });
+    mk(svg, "text", { x: X(0.5) - 6, y: bottom + 58, "font-size": 21, fill: "#7a809c" }, "← random");
+    mk(svg, "text", { x: PR + 70, y: bottom + 58, "text-anchor": "end", "font-size": 21, fill: "#7a809c" }, "AUROC →");
+    let y = top;
+    pg.forEach((g, gi) => {
+      mk(svg, "rect", { x: ox, y: y - 2, width: PW, height: g.rows.length * rh + 4, rx: 8, fill: gi % 2 ? "#faf9f5" : "#ffffff" });
+      g.rows.forEach(([lab, v], i) => {
+        const cy = y + i * rh + rh / 2;
+        mk(svg, "text", { x: ox + LW, y: cy + 9, "text-anchor": "end", "font-size": 26, fill: "#161b33" }, lab);
+        mk(svg, "line", { x1: X(0.5), x2: X(v), y1: cy, y2: cy, stroke: g.c, "stroke-width": 4, opacity: 0.4 });
+        mk(svg, "circle", { cx: X(v), cy, r: 12, fill: g.c, stroke: "#fff", "stroke-width": 2 });
+        mk(svg, "text", { x: X(v) + 18, y: cy + 9, "font-size": 25, "font-weight": 800, fill: "#161b33" }, v.toFixed(3));
+      });
+      y += g.rows.length * rh + gg;
+    });
+  });
+  svg.setAttribute("viewBox", `0 0 ${2 * PW + GAP} ${bottom + 66}`);
+})();
+
+/* ---- layout check: red badge if anything is clipped ---- */
+if (location.search === '?nat') document.write('<style>.row{align-items:start}</style>');
+window.addEventListener('load', () => {
+  const m = document.querySelector('main'); const o = m.scrollHeight - m.clientHeight;
+  document.documentElement.dataset.overflow = o + ' main=' + m.clientHeight + ' ' + [...m.children].map(x => x.offsetTop + ':' + x.offsetHeight + ':' + [...x.children].map(c => c.offsetHeight).join('/')).join(' ');
+  if (o > 0) { const d = document.createElement('div'); d.textContent = 'OVERFLOW ' + o + 'px'; d.style.cssText = 'position:fixed;top:0;left:0;background:red;color:#fff;font-size:80px;z-index:9'; document.body.appendChild(d); }
+});
+</script>
+</body>
+</html>

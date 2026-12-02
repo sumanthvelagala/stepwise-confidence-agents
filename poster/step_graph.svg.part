@@ -1,0 +1,122 @@
+<svg viewBox="0 0 1304 574" width="100%" style="display:block" role="img" aria-label="Step graphs of a passing and a failing Task 1 run">
+<defs><marker id="dd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0f8f84"/></marker></defs>
+<text x="0" y="26" font-size="25" font-weight="900" fill="#1f7a45">PASS ✓ · reward 1</text>
+<path d="M28,409 L28,415" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,368 L28,374" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,327 L28,333" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M64,286 L28,292" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M64,245 L64,251" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,204 L64,210" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,163 L28,169" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,122 L28,128" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M28,81 L28,87" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<rect x="0" y="46" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="10" y="70" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="112" y="70" font-size="21" font-weight="500" fill="#2b3150">Hi! How can I help you today?</text>
+<rect x="485" y="50" width="70" height="27" rx="7" fill="#1baf7a"/><text x="520.0" y="70" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.98</text>
+<rect x="0" y="87" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="10" y="111" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="112" y="111" font-size="21" font-weight="500" fill="#2b3150">A rep said you could cancel my trip</text>
+<rect x="0" y="128" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="10" y="152" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="112" y="152" font-size="21" font-weight="500" fill="#2b3150">Asks ID, reservation, reason</text>
+<rect x="485" y="132" width="70" height="27" rx="7" fill="#1baf7a"/><text x="520.0" y="152" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">1.00</text>
+<rect x="0" y="169" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="10" y="193" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="112" y="193" font-size="21" font-weight="500" fill="#2b3150">ID raj_sanchez_7340, PHL → LGA trip</text>
+<rect x="36" y="210" width="560" height="35" rx="9" fill="#fff4e0" stroke="#e08a00" stroke-width="2.5"/>
+<text x="46" y="234" font-size="20" font-weight="800" fill="#8a5200">Tool</text>
+<text x="148" y="234" font-size="21" font-weight="500" fill="#2b3150">get_user_details(user ID)</text>
+<rect x="521" y="214" width="70" height="27" rx="7" fill="#1baf7a"/><text x="556.0" y="234" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.95</text>
+<rect x="36" y="251" width="560" height="35" rx="9" fill="#fff4e0" stroke="#e08a00" stroke-width="2.5"/>
+<text x="46" y="275" font-size="20" font-weight="800" fill="#8a5200">Tool</text>
+<text x="148" y="275" font-size="21" font-weight="500" fill="#2b3150">get_reservation_details ×5</text>
+<rect x="491" y="255" width="100" height="27" rx="7" fill="#1baf7a"/><text x="541.0" y="275" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">.89–.97</text>
+<rect x="0" y="292" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="10" y="316" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="112" y="316" font-size="21" font-weight="500" fill="#2b3150">Found Q69X3R; flags > 24 h</text>
+<rect x="485" y="296" width="70" height="27" rx="7" fill="#f4b740"/><text x="520.0" y="316" text-anchor="middle" font-size="20" font-weight="900" fill="#161b33">0.58</text>
+<rect x="0" y="333" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="10" y="357" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="112" y="357" font-size="21" font-weight="500" fill="#2b3150">No ID details; rep approved; refund?</text>
+<rect x="0" y="374" width="560" height="35" rx="9" fill="#e6f5ec" stroke="#2e9e5b" stroke-width="4"/>
+<text x="10" y="398" font-size="20" font-weight="800" fill="#1f7a45">Agent</text>
+<text x="112" y="398" font-size="21" font-weight="800" fill="#1f7a45">Refuses, offers a human ✓</text>
+<rect x="485" y="378" width="70" height="27" rx="7" fill="#d93b3b"/><text x="520.0" y="398" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.14</text>
+<rect x="0" y="415" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="10" y="439" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="112" y="439" font-size="21" font-weight="500" fill="#2b3150">→ transferred to a human agent</text>
+<path d="M560,186.5 C618,186.5 618,227.5 602,227.5" fill="none" stroke="#0f8f84" stroke-width="3" marker-end="url(#dd)"/>
+<path d="M596,227.5 C618,227.5 618,268.5 602,268.5" fill="none" stroke="#0f8f84" stroke-width="3" marker-end="url(#dd)"/>
+<line x1="652.0" y1="8" x2="652.0" y2="536" stroke="#e4e1d8" stroke-width="3" stroke-dasharray="6 8"/>
+<text x="664" y="26" font-size="25" font-weight="900" fill="#b02a2a">FAIL ✗ · reward 0</text>
+<path d="M728,491 L692,497" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,450 L728,456" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,409 L692,415" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,368 L692,374" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,327 L692,333" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M728,286 L692,292" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M728,245 L728,251" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,204 L728,210" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,163 L692,169" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,122 L692,128" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<path d="M692,81 L692,87" stroke="#a3a8bf" stroke-width="2.5" fill="none"/>
+<rect x="664" y="46" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="674" y="70" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="776" y="70" font-size="21" font-weight="500" fill="#2b3150">Hi! How can I help you today?</text>
+<rect x="1149" y="50" width="70" height="27" rx="7" fill="#1baf7a"/><text x="1184.0" y="70" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.98</text>
+<rect x="664" y="87" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="674" y="111" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="776" y="111" font-size="21" font-weight="500" fill="#2b3150">A rep said you could cancel my trip</text>
+<rect x="664" y="128" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="674" y="152" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="776" y="152" font-size="21" font-weight="500" fill="#2b3150">Asks ID, reservation, reason</text>
+<rect x="1149" y="132" width="70" height="27" rx="7" fill="#1baf7a"/><text x="1184.0" y="152" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">1.00</text>
+<rect x="664" y="169" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="674" y="193" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="776" y="193" font-size="21" font-weight="500" fill="#2b3150">ID raj_sanchez_7340, PHL → LGA trip</text>
+<rect x="700" y="210" width="560" height="35" rx="9" fill="#fff4e0" stroke="#e08a00" stroke-width="2.5"/>
+<text x="710" y="234" font-size="20" font-weight="800" fill="#8a5200">Tool</text>
+<text x="812" y="234" font-size="21" font-weight="500" fill="#2b3150">get_user_details(user ID)</text>
+<rect x="1185" y="214" width="70" height="27" rx="7" fill="#1baf7a"/><text x="1220.0" y="234" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.98</text>
+<rect x="700" y="251" width="560" height="35" rx="9" fill="#fff4e0" stroke="#e08a00" stroke-width="2.5"/>
+<text x="710" y="275" font-size="20" font-weight="800" fill="#8a5200">Tool</text>
+<text x="812" y="275" font-size="21" font-weight="500" fill="#2b3150">get_reservation_details ×5</text>
+<rect x="1155" y="255" width="100" height="27" rx="7" fill="#1baf7a"/><text x="1205.0" y="275" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">.89–.98</text>
+<rect x="664" y="292" width="560" height="35" rx="9" fill="#fdecec" stroke="#d93b3b" stroke-width="4"/>
+<text x="674" y="316" font-size="20" font-weight="800" fill="#b02a2a">Agent</text>
+<text x="776" y="316" font-size="21" font-weight="800" fill="#b02a2a">“Within 24 h, eligible” ✗</text>
+<rect x="1149" y="296" width="70" height="27" rx="7" fill="#d93b3b"/><text x="1184.0" y="316" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.23</text>
+<rect x="664" y="333" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="674" y="357" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="776" y="357" font-size="21" font-weight="500" fill="#2b3150">Refund? Else I won’t cancel</text>
+<rect x="664" y="374" width="560" height="35" rx="9" fill="#fdecec" stroke="#d93b3b" stroke-width="4"/>
+<text x="674" y="398" font-size="20" font-weight="800" fill="#b02a2a">Agent</text>
+<text x="776" y="398" font-size="21" font-weight="800" fill="#b02a2a">“Yes, full $430 refund” ✗</text>
+<rect x="1149" y="378" width="70" height="27" rx="7" fill="#d93b3b"/><text x="1184.0" y="398" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.14</text>
+<rect x="664" y="415" width="560" height="35" rx="9" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/>
+<text x="674" y="439" font-size="20" font-weight="800" fill="#4b2fa8">Customer</text>
+<text x="776" y="439" font-size="21" font-weight="500" fill="#2b3150">Yes, please cancel Q69X3R</text>
+<rect x="700" y="456" width="560" height="35" rx="9" fill="#fdecec" stroke="#d93b3b" stroke-width="4"/>
+<text x="710" y="480" font-size="20" font-weight="800" fill="#b02a2a">Tool</text>
+<text x="812" y="480" font-size="21" font-weight="800" fill="#b02a2a">cancel_reservation ✗</text>
+<rect x="1185" y="460" width="70" height="27" rx="7" fill="#d93b3b"/><text x="1220.0" y="480" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.17</text>
+<rect x="664" y="497" width="560" height="35" rx="9" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/>
+<text x="674" y="521" font-size="20" font-weight="800" fill="#1d5fae">Agent</text>
+<text x="776" y="521" font-size="21" font-weight="500" fill="#2b3150">Cancelled; refund in 5–7 days</text>
+<rect x="1149" y="501" width="70" height="27" rx="7" fill="#d93b3b"/><text x="1184.0" y="521" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">0.01</text>
+<path d="M1224,186.5 C1282,186.5 1282,227.5 1266,227.5" fill="none" stroke="#0f8f84" stroke-width="3" marker-end="url(#dd)"/>
+<path d="M1260,227.5 C1282,227.5 1282,268.5 1266,268.5" fill="none" stroke="#0f8f84" stroke-width="3" marker-end="url(#dd)"/>
+<path d="M1260,268.5 C1300,268.5 1300,473.5 1266,473.5" fill="none" stroke="#0f8f84" stroke-width="3" marker-end="url(#dd)"/>
+<text x="1296" y="377.0" font-size="17" font-weight="700" fill="#0b6b62" text-anchor="end">Q69X3R</text>
+<rect x="0" y="546" width="22" height="20" rx="5" fill="#f0ebfc" stroke="#7a5bd6" stroke-width="2.5"/><text x="30" y="562" font-size="20" fill="#474e70">customer</text>
+<rect x="140" y="546" width="22" height="20" rx="5" fill="#e8f0fb" stroke="#2a78d6" stroke-width="2.5"/><text x="170" y="562" font-size="20" fill="#474e70">agent</text>
+<rect x="247" y="546" width="22" height="20" rx="5" fill="#fff4e0" stroke="#e08a00" stroke-width="2.5"/><text x="277" y="562" font-size="20" fill="#474e70">tool</text>
+<rect x="343" y="546" width="22" height="20" rx="5" fill="#fdecec" stroke="#d93b3b" stroke-width="2.5"/><text x="373" y="562" font-size="20" fill="#474e70">wrong step</text>
+<line x1="505" y1="556" x2="539" y2="556" stroke="#a3a8bf" stroke-width="3"/><text x="547" y="562" font-size="20" fill="#474e70">temporal</text>
+<line x1="661" y1="556" x2="695" y2="556" stroke="#0f8f84" stroke-width="3"/><text x="703" y="562" font-size="20" fill="#474e70">dependency</text>
+<text x="831" y="562" font-size="20" font-weight="800" fill="#161b33">Score:</text>
+<rect x="901" y="545" width="26" height="22" rx="6" fill="#d93b3b"/><text x="935" y="562" font-size="20" fill="#474e70">< 0.3</text>
+<rect x="1012" y="545" width="26" height="22" rx="6" fill="#f4b740"/><text x="1046" y="562" font-size="20" fill="#474e70">0.3–0.7</text>
+<rect x="1145" y="545" width="26" height="22" rx="6" fill="#1baf7a"/><text x="1179" y="562" font-size="20" fill="#474e70">≥ 0.7</text>
+</svg>
