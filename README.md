@@ -40,7 +40,8 @@ The paper gives two methods:
 
 ### Our adaptation
 
-- **Data:** τ²-bench Airline. An agent (here `gpt-oss-20b`) serves a simulated user and must read and modify a
+- **Data:** τ²-bench Airline. An agent (**Qwen3.8-27B**, ASU-hosted, for all Phase 2 results; the Phase 1 trajectories
+  used Groq `gpt-oss-20b`) serves a simulated user and must read and modify a
   reservation database through tools (`get_reservation_details`, `book_reservation`, `cancel_reservation`, …),
   following an airline policy.
 - **Step types:** a step is a tool call with its result, or a message to the user.
@@ -193,7 +194,7 @@ tests and in every evaluation.
 | Source node | target node checked (code) | source and target nodes checked |
 | Targets | `m_node` | `m_node` and context-supported `m_ctx` |
 | References | correct runs of the problem | leave-one-out, exact-duplicate removal |
-| Predictor | GCN trained under an information-bottleneck objective | **not implemented** |
+| Predictor | GCN trained under an information-bottleneck objective | not part of Phase 1; Phase 2 trains GCN / R-GCN / GAT predictors (§6) |
 
 **Related, earlier code.** `gibs/run_gibs.py`, `gibs/scoring/`, `gibs/similarity/` and `gibs/graph/builder.py` are an
 **earlier prototype** (tool and data-dependency matching plus a Weisfeiler–Leman graph kernel), and `nibs/` is the
@@ -500,7 +501,7 @@ All `compute` steps are resumable and never overwrite existing result files.
 The notebook is fully self-contained (all GIBS/MCS/NLI code is inlined).
 
 **Required inputs:**
-- Trajectory data: `results/free_asu/main-qwen38-27b-serial-none/results.json` (Qwen3.8-27B runs on 24 airline tasks — not in repo due to size; available on Sol at `/home/svelag11/agentic/results/free_asu/`)
+- Trajectory data: `results/free_asu/main-qwen38-27b-serial-none/results.json` (Qwen3.8-27B, 50 tasks × 20 runs collected with [`collection/`](collection/); the notebook uses 24 of these tasks, 15 for training and 9 for evaluation — not in repo due to size; available on Sol at `/home/svelag11/agentic/results/free_asu/`)
 - Reviewed annotations: `annotations/steps_to_annotate_reviewed.csv` (in repo)
 
 **Setup:**
@@ -550,23 +551,27 @@ The harness scores each step live. If confidence < 0.3, the step is popped and t
 
 ### Benchmark and model configuration
 
-**Existing trajectories** (all files):
+**Phase 1 trajectories** (`results/pilot/`, `results/probe/`):
 - τ²-bench commit `5bfa7e37b36656b37dc6d022156be6563c1007f3` (tau2 1.0.1);
 - the same airline policy text in every file;
 - `max_steps` 200, `max_errors` 10, seed 42 or 300;
 - agent and user `groq/openai/gpt-oss-20b` at temperature 0;
 - tasks 2, 4 and 5 also have runs from a local `gpt-oss:20b` at agent temperature 1.0.
 
-**Phase 3B (planned):**
-- the same commit;
-- agent `groq/openai/gpt-oss-20b` at temperature **1.0**; user at temperature **0.0**;
-- seed 300; max steps 200; max errors 10.
+**Phase 2 trajectories** (`results/free_asu/main-qwen38-27b-serial-none/`, used by all Phase 2 results):
+- the same τ²-bench commit;
+- agent and user **Qwen3.8-27B** (`qwen38-27b`) via ASU Research Computing's hosted API (`openai.rc.asu.edu`);
+  agent temperature **1.0**, user temperature **0.0**; reasoning and parallel tool calls disabled;
+- all 50 Airline tasks × 20 trials (1,000 graded runs); seed 300; max steps 200; max errors 10;
+- collected with `collection/run_tau2.py --backend asu` (see [`collection/README.md`](collection/README.md)).
+  The planned Groq Phase 3B collection was replaced by this run.
 
 **Environment:**
 - `bash gibs/validation/phase3b_bootstrap.sh` recreates the τ²-bench environment in `../tau2-bench`: Python 3.12, the
   locked dependencies, and the one locked runtime dependency that the core install misses (`websockets==15.0.1`,
   hash-checked).
-- Put `GROQ_API_KEY` in `../tau2-bench/.env`. That file is git-ignored; never commit it.
+- Phase 1 (Groq): put `GROQ_API_KEY` in `../tau2-bench/.env`. Phase 2 (ASU): see [`collection/README.md`](collection/README.md)
+  for the ASU key. `.env` files are git-ignored; never commit them.
 - Run τ²-bench as `../tau2-bench/.venv/bin/tau2`, not `uv run`.
 - Check every new results file with `gibs/validation/phase3b_check_run.py` before adding it to this repository. It
   scans for credentials and verifies the configuration.
