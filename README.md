@@ -457,6 +457,20 @@ At inference time the scorer runs after each agent step. If confidence < 0.3, th
 
 See `harness/` and `results/hard_baseline/`, `results/hard_harness_gpt/`.
 
+### Limitations (Phase 2)
+
+- **One domain, one agent model.** Everything was trained and evaluated on τ²-bench Airline with Qwen3.8-27B. The
+  scorer is not ready to use on another domain such as τ²-bench Retail: its features, NLI policy checks and consensus
+  targets are built from Airline runs and the Airline policy. Moving to Retail means collecting new runs, recomputing
+  the consensus targets and retraining the GNN from scratch, then labelling new steps to evaluate it. Whether an
+  Airline-trained scorer transfers at all is untested.
+- **Human step labels.** Our ground truth is human judgement of each step against the policy, the conversation and the
+  gold actions. Humans make mistakes and some steps are ambiguous; each task was labelled by one team member, some
+  tasks were reviewed a second time, and we did not measure agreement between annotators. Labelling was feasible only
+  because the evaluation set is small (2,857 + 1,837 steps). At the scale of thousands of runs it would not be: such
+  evaluations need sampling or an automatic judge (the paper uses an LLM judge), which brings its own errors. Training
+  itself uses no human labels; its targets come from agreement with successful runs.
+
 ---
 
 ## 7. Reproducibility
