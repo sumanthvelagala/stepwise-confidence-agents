@@ -19,6 +19,27 @@ We adapt the stepwise confidence attribution method of
 
 ---
 
+## 0. Problem, stakeholder and success criteria
+
+**Stakeholder:** Xiaoou Liu (project stakeholder).
+**Intended users:** developers and reviewers of tool-using LLM agents who need to find *which step* of a failed run
+went wrong, without reading every transcript.
+
+**Problem.** The paper scores each step of an LLM's *reasoning trace* with NIBS (training-free, compares with
+successful runs) and GIBS (graph + MCS consensus + a trained GNN). We were asked to do the same for *agent
+trajectories*: multi-turn conversations in which the agent calls tools that change a database (τ²-bench Airline).
+
+**Success criteria** (set from the stakeholder's brief: reproduce the paper's NIBS/GIBS pipeline on agent data):
+
+| # | Criterion | How we measure it | Status |
+|---|---|---|---|
+| S1 | NIBS and GIBS adapted to agent trajectories: step graphs from tool calls and messages, MCS consensus targets, a trained GNN predictor | Working code + runs | Met (§2, §6) |
+| S2 | Step-level ground truth on held-out tasks, independent of the run's final reward | Human step labels | Met: 2,857 steps on 9 tasks ([`annotations/steps_to_annotate_reviewed.csv`](annotations/steps_to_annotate_reviewed.csv)) + 1,837 steps on 5 tasks ([`annotations/praneeth/`](annotations/praneeth/)) |
+| S3 | The learned scorer detects incorrect steps better than chance and at least as well as the paper's NIBS baseline, **without reference runs at test time** | Step AUROC on held-out tasks vs NIBS | Met on the main set: GCN + NLI 0.792 vs NIBS Cos-Max 0.766 / NLI-Max 0.722 (§6). Not met on the second set: GIBS (MCS target) 0.752 vs NIBS NLI-Max 0.788 ([`praneeth/ml_gibs/`](praneeth/ml_gibs/)) |
+| S4 | The score is useful to an agent at run time: a confidence-gated retry improves task pass rate over the same agent without it | τ²-bench pass rate | Not shown: +6.7 pp on 6 tasks with a stronger retry model (GPT-4o-mini, §6); −3 pp, not significant, on all 50 tasks with the same model ([`praneeth/harness_sol_run/`](praneeth/harness_sol_run/)) |
+
+---
+
 ## 1. Project overview
 
 ### Goal
