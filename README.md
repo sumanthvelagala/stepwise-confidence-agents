@@ -38,18 +38,19 @@ trajectories*: multi-turn conversations in which the agent calls tools that chan
 | S3 | The learned scorer detects incorrect steps better than chance and at least as well as the paper's NIBS baseline, **without reference runs at test time** | Step AUROC on held-out tasks vs NIBS | Met on the main set: GCN + NLI 0.792 vs NIBS Cos-Max 0.766 / NLI-Max 0.722 (§6). Not met on the second set: GIBS (MCS target) 0.752 vs NIBS NLI-Max 0.788 ([`praneeth/ml_gibs/`](praneeth/ml_gibs/)) |
 | S4 | The score is useful to an agent at run time: a confidence-gated retry improves task pass rate over the same agent without it | τ²-bench pass rate | Not shown: +6.7 pp on 6 tasks with a stronger retry model (GPT-4o-mini, §6); −3 pp, not significant, on all 50 tasks with the same model ([`praneeth/harness_sol_run/`](praneeth/harness_sol_run/)) |
 
-**About the evaluation requirements.** This is a research project, mentored by the stakeholder Xiaoou Liu: it adapts
-a published step-attribution method (NIBS/GIBS) to agent trajectories, rather than building an agent product. The course
-requirement of "at least two baselines on at least two datasets" is written for agent-building projects, so we meet it in
-the form that fits a research adaptation, and state where it falls short:
-- **Baselines:** the paper's own training-free NIBS (Cos-Max, NLI-Max), the paper-style GIBS (GNN on the MCS consensus
-  target), and random, all on the same held-out labels (§6).
-- **Evaluation sets:** two independently labelled sets of held-out tasks: 2,857 steps on 9 tasks and 1,837 steps on 5
-  other tasks ([`praneeth/ml_gibs/`](praneeth/ml_gibs/)). The Phase 1 Groq `gpt-oss-20b` trajectories (§5) and the paper-method
-  comparison in [`results/paper_comparison/`](results/paper_comparison/REPORT.md) add a second agent model, with
-  automatic rather than human labels.
-- **Not covered:** a second benchmark domain (e.g. τ²-bench Retail). The scorer would have to be retrained there from
-  scratch (see Limitations in §6).
+**About the evaluation requirements.** This is a **research project, not an agent-building project**. Mentored by the
+stakeholder Xiaoou Liu, it adapts a published step-attribution method (NIBS/GIBS) from reasoning traces to agent
+trajectories. The course requirement of "at least two baselines on at least two datasets" is designed for projects that
+build an agent, so it cannot be met exactly here:
+- **Two datasets: not met as written.** The project's scope was adapting the method to one agent benchmark,
+  τ²-bench Airline. Every Phase 2 result uses the same Qwen3.8-27B Airline collection, and a second dataset or domain
+  (e.g. τ²-bench Retail) would mean collecting new runs, labelling new steps and retraining the scorer from scratch
+  (see Limitations in §6). Within that scope we evaluate on **two independently labelled sets of held-out tasks**
+  (2,857 steps on 9 tasks; 1,837 steps on 5 other tasks, [`praneeth/ml_gibs/`](praneeth/ml_gibs/)). The Phase 1 Groq
+  `gpt-oss-20b` trajectories (§5) and [`results/paper_comparison/`](results/paper_comparison/REPORT.md) add a second
+  agent model, with automatic rather than human labels.
+- **Baselines: met.** The paper's own training-free NIBS (Cos-Max, NLI-Max), the paper-style GIBS (GNN on the MCS
+  consensus target) and random, all on the same held-out labels (§6).
 
 ---
 
