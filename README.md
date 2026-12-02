@@ -12,7 +12,7 @@ We adapt the stepwise confidence attribution method of
 > confidence-gated retry loop (GPT-4o-mini, threshold 0.3) improves task reward by **+6.7pp** on 6 hard tasks
 > over 20 trials each.
 
-**Final submission:** branch `main`, commit [`59e56f4c`](https://github.com/sumanthvelagala/stepwise-confidence-agents/commit/59e56f4c).
+**Final submission:** branch `main`, commit [`2755f8dc`](https://github.com/sumanthvelagala/stepwise-confidence-agents/commit/2755f8dc).
 **Main artifacts:** [`gibs_controlled_experiments.ipynb`](gibs_controlled_experiments.ipynb) (22 controlled experiments) and
 [`annotations/steps_to_annotate_reviewed.csv`](annotations/steps_to_annotate_reviewed.csv) (2,857 reviewed step labels).
 **Team contributions:** see [§8](#8-team-contributions). **External code, models and services:** see [§9](#9-external-code-models-and-services).
