@@ -740,6 +740,11 @@ Shared work:
 - The controlled GNN experiments ([`gibs_controlled_experiments.ipynb`](gibs_controlled_experiments.ipynb), 22 configurations)
   were developed jointly by Sumanth and Praneeth; Sumanth committed the final notebook in [`59f9f4ad`](https://github.com/sumanthvelagala/stepwise-confidence-agents/commit/59f9f4ad).
 
+**AI-assisted commits.** Commits authored by `praneethkumargeddapu` that list "Claude" as a co-author
+(`Co-Authored-By: Claude …`) were made by **Praneeth Kumar Geddapu**, using Claude Code (Anthropic's AI coding
+assistant) as a tool. They are Praneeth's commits, pushed from his account. Other team members' commits that carry the
+same trailer were made by those team members.
+
 ---
 
 ## 9. External code, models and services
