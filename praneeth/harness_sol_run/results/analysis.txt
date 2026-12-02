@@ -1,0 +1,77 @@
+====================================================================== 
+1. PASS RATES
+======================================================================
+baseline 73/100 = 0.730
+harness  70/100 = 0.700
+difference -0.030
+
+per-task paired comparison over 50 tasks:
+  harness better 4, worse 8, tied 38
+  mean per-task difference -0.030, 95% bootstrap CI [-0.100, +0.050]
+  sign-flip permutation p = 0.612   sign test p = 0.388
+  -> no significant difference (CI includes 0)
+
+====================================================================== 
+2. RETRIES
+======================================================================
+agent steps in harness run 1356; flagged 305 = 22.5% of steps
+outcome of flagged steps (exact, from log line counts):
+  1 retry:   70 steps = 23.0%  (scored >= threshold after 1 retry)
+  2 retries:   14 steps =  4.6%  (scored >= threshold after 2 retries)
+  3 retries:  221 steps = 72.5%  (kept WITHOUT scoring (hit the limit))
+matched to a simulation: 305/305 steps (69 with 1, 16 with 2, 220 with 3)
+
+flag rate by step kind (kind of the kept message):
+  message to user                   220/619  = 35.5%
+  get_reservation_details            25/241  = 10.4%
+  search_direct_flight                4/108  =  3.7%
+  get_flight_status                   9/98   =  9.2%
+  get_user_details                   13/94   = 13.8%
+  calculate                           2/41   =  4.9%
+  update_reservation_flights         14/34   = 41.2%
+  transfer_to_human_agents            9/33   = 27.3%
+  search_onestop_flight               0/31   =  0.0%
+  book_reservation                    2/20   = 10.0%
+  cancel_reservation                  2/19   = 10.5%
+  update_reservation_baggages         3/10   = 30.0%
+  update_reservation_passengers       1/5    = 20.0%
+  list_all_airports                   0/2    =  0.0%
+  send_certificate                    1/1    = 100.0%
+
+====================================================================== 
+3. DOES THE SCORER FLAG FAILING RUNS?
+======================================================================
+harness pass rate by number of flagged steps in the run:
+     0 flagged:   6/7   pass = 0.86
+   1-2 flagged:  29/39  pass = 0.74
+   3-5 flagged:  28/44  pass = 0.64
+    6+ flagged:   7/10  pass = 0.70
+
+AUROC for predicting a FAILED run (0.5 = no signal):
+  #flagged steps          0.601
+  #flagged / #steps       0.485
+  1 - min first-try conf  0.556
+  #steps (length only)    0.671   <- control: longer runs fail more
+
+====================================================================== 
+4. TASKS WHERE THE HARNESS CHANGED THE RESULT
+======================================================================
+task  base  harn  delta   flagged steps (2 trials)
+  11  0.50  1.00  +0.50                          6
+  12  1.00  0.50  -0.50                          1
+  16  0.50  0.00  -0.50                          7
+  18  1.00  0.50  -0.50                         15
+  21  0.50  0.00  -0.50                         10
+  22  1.00  0.50  -0.50                          2
+  24  0.00  1.00  +1.00                          1
+  29  0.00  0.50  +0.50                          6
+  31  1.00  0.50  -0.50                         11
+  32  0.50  0.00  -0.50                         11
+  35  0.50  1.00  +0.50                          3
+  47  1.00  0.50  -0.50                          3
+
+====================================================================== 
+5. RUN SHAPE
+======================================================================
+baseline avg agent steps  16.1  avg duration   76.3s  termination {'user_stop': 98, 'max_steps': 2}
+harness  avg agent steps  14.6  avg duration  135.9s  termination {'user_stop': 100}
