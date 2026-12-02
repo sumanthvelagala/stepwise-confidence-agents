@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group 11 Poster</title>
+<style>
+  /* 24 x 36 in portrait. 1in = 96 CSS px -> 2304 x 3456 px */
+  @page { size: 24in 36in; margin: 0; }
+  :root {
+    --ink: #0f2a3d;
+    --ink-2: #3d5566;
+    --muted: #6b7f8c;
+    --line: #d5dee4;
+    --bg: #f4f7f9;
+    --card: #ffffff;
+    --teal: #00807a;
+    --teal-soft: #e3f2f1;
+    --nibs: #2a78d6;      /* categorical slot 1 */
+    --paper: #eb6834;     /* categorical slot 2 */
+    --ours: #1baf7a;      /* categorical slot 3 */
+    --err: #c62f2e;
+    --err-soft: #fdeceb;
+    --user: #7a5bd6;
+    --agent: #2a78d6;
+    --tool: #e08a00;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 24in; height: 36in; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 27px;
+    line-height: 1.3;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .poster { width: 2304px; height: 3456px; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* ---------- header ---------- */
+  header {
+    background: var(--ink); color: #fff;
+    padding: 36px 64px 32px; display: flex; gap: 60px; align-items: center;
+    border-bottom: 14px solid var(--teal);
+  }
+  header .main { flex: 1; }
+  header .kicker { font-size: 30px; letter-spacing: .14em; text-transform: uppercase; color: #8fd3cf; font-weight: 700; }
+  header h1 { font-size: 78px; line-height: 1.02; font-weight: 800; margin: 8px 0 12px; letter-spacing: -.01em; }
+  header .sub { font-size: 33px; color: #cfe0ea; }
+  header .names { margin-top: 12px; font-size: 34px; color: #fff; }
+  header .names span { color: #8fd3cf; }
+  header .side { width: 430px; text-align: right; font-size: 30px; color: #cfe0ea; line-height: 1.45; }
+  header .side b { color: #fff; font-size: 40px; display: block; margin-bottom: 6px; }
+
+  main { flex: 1; padding: 20px 56px 0; display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
+  .row { display: grid; gap: 18px; }
+  .card { background: var(--card); border-radius: 20px; padding: 24px 34px; box-shadow: 0 2px 0 var(--line); border: 2px solid var(--line); }
+  h2 { font-size: 44px; line-height: 1.1; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 20px; }
+  h2 .n { flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 34px; display: grid; place-items: center; }
+  h3 { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+  p + p { margin-top: 14px; }
+  .muted { color: var(--muted); }
+  .em { color: var(--teal); font-weight: 800; }
+  ul.clean { list-style: none; }
+  ul.clean li { padding-left: 34px; position: relative; margin-top: 10px; }
+  ul.clean li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 14px; height: 14px; border-radius: 50%; background: var(--teal); }
+
+  /* ---------- row 1 ---------- */
+  .r1 { grid-template-columns: 1fr 1.08fr 1.08fr; }
+  .steps { display: flex; align-items: center; gap: 12px; margin: 18px 0 12px; }
+  .steps .s { width: 62px; height: 62px; border-radius: 14px; background: #e6eef3; border: 3px solid #b9c9d3; display: grid; place-items: center; font-weight: 800; font-size: 26px; color: var(--ink-2); }
+  .steps .s.q { background: #fff4e0; border-color: var(--tool); color: #9a5b00; }
+  .steps .arrow { color: var(--muted); font-size: 30px; }
+  .steps .reward { margin-left: 8px; padding: 10px 18px; border-radius: 12px; background: var(--err-soft); border: 3px solid var(--err); color: var(--err); font-weight: 800; font-size: 28px; white-space: nowrap; }
+  .goal { margin-top: 16px; background: var(--teal-soft); border-left: 10px solid var(--teal); padding: 16px 22px; border-radius: 10px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 12px; }
+  .tile { background: var(--bg); border-radius: 14px; padding: 12px 16px; }
+  .tile b { display: block; font-size: 54px; line-height: 1; color: var(--ink); font-weight: 800; }
+  .tile span { font-size: 26px; color: var(--ink-2); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .split > div { border: 3px solid var(--line); border-radius: 14px; padding: 12px 18px; font-size: 26px; }
+  .split .lab { font-size: 24px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+  .labelbar { display: flex; height: 30px; border-radius: 8px; overflow: hidden; margin: 12px 0 4px; }
+  .labelbar div { height: 100%; }
+  .legend-inline { font-size: 24px; color: var(--ink-2); display: flex; gap: 22px; }
+  .sw { display: inline-block; width: 22px; height: 22px; border-radius: 5px; vertical-align: -3px; margin-right: 8px; }
+
+  /* ---------- row 2 pipeline ---------- */
+  .pipe { display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr 56px 1fr; align-items: stretch; margin-top: 4px; }
+  .stage.dark { background:#0f2a3d; border-color:#0f2a3d; color:#fff; } .stage.dark .tag{color:#8fd3cf} .stage.dark p{color:#e3edf2}
+  .pipe .arr { display: grid; place-items: center; }
+  .stage { font-size: 28px; line-height: 1.2; border-radius: 14px; padding: 12px 20px; text-align: center; background: var(--bg); border: 3px solid var(--line); }
+  .stage .tag { font-size: 24px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--teal); }
+  .stage h3 { font-size: 33px; margin: 4px 0 6px; }
+  .stage p { font-size: 26px; }
+  .branches { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
+  .branch { border-radius: 18px; padding: 16px 24px; background: #fff; border: 4px solid; }
+  .branch.a { border-color: var(--nibs); }
+  .branch.b { border-color: var(--ours); }
+  .branch .tag { font-size: 24px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .branch.a .tag { color: #1d5fae; }
+  .branch.b .tag { color: #0b7a53; }
+  .branch h3 { font-size: 34px; margin: 4px 0 6px; }
+  .branch p, .branch li { font-size: 26px; }
+  .branch ul { margin-left: 30px; margin-top: 6px; }
+  .branch li { margin-top: 4px; }
+  .pill { display: inline-block; border-radius: 999px; padding: 3px 16px; font-size: 24px; font-weight: 700; margin-top: 8px; }
+  .pill.need { background: #e8f0fb; color: #1d5fae; }
+  .pill.free { background: #e2f6ee; color: #0b7a53; }
+
+  /* ---------- row 3 case study ---------- */
+  .r3 { grid-template-columns: 1.02fr 1fr; }
+  .case-right .verdict { background: var(--err-soft); border-left: 10px solid var(--err); padding: 14px 22px; border-radius: 10px; margin: 12px 0; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  .compare > div { border-radius: 14px; padding: 12px 18px; font-size: 26px; border: 3px solid var(--line); }
+  .compare b.big { font-size: 56px; line-height: 1; display: block; }
+  .compare .ok b.big { color: #0b7a53; }
+  .compare .bad b.big { color: var(--err); }
+
+  /* ---------- row 4 results ---------- */
+  .r4 { grid-template-columns: 1.22fr 1fr; }
+  .findings ol { list-style: none; counter-reset: f; }
+  .findings li { counter-increment: f; position: relative; padding-left: 64px; margin-bottom: 14px; }
+  .findings li::before { content: counter(f); position: absolute; left: 0; top: 0; width: 50px; height: 50px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 30px; }
+  .findings li b { color: var(--ink); }
+  .hero { display: flex; align-items: center; gap: 22px; background: #e2f6ee; border-radius: 16px; padding: 16px 24px; margin-bottom: 22px; }
+  .hero .num { font-size: 84px; line-height: 1; color: #0b7a53; font-weight: 800; }
+  .hero span { font-size: 29px; color: var(--ink-2); }
+
+  /* ---------- footer row ---------- */
+  .r5 { grid-template-columns: 1.15fr 1fr; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .r5 .card { padding: 20px 32px; }
+  .r5 h2 { font-size: 38px; margin-bottom: 4px; }
+  .r5 li, .r5 p { font-size: 25px; }
+  .r5 .team p + p { margin-top: 6px; }
+  .r5 ul.clean li { margin-top: 4px; }
+  .team { display: flex; gap: 30px; align-items: flex-start; }
+  .team .qr { flex: none; width: 160px; text-align: center; font-size: 22px; color: var(--muted); }
+  .team .qr img { width: 160px; height: 160px; display: block; margin-bottom: 8px; }
+  .team table { border-collapse: collapse; font-size: 25px; }
+  .team td { padding: 4px 0; vertical-align: top; }
+  .team td:first-child { font-weight: 800; padding-right: 16px; white-space: nowrap; }
+  footer { padding: 14px 56px 18px; font-size: 24px; color: var(--muted); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+<header>
+  <div class="main">
+        <h1>Which Step Broke the Agent?<br>Step-Level Confidence for LLM Agents</h1>
+    <div class="sub">An agent’s conversation gets one pass/fail score. We score <b>every step</b>, so the failure point is found automatically.</div>
+    <div class="names">Sumanth Reddy Velagala <span>·</span> Praneeth Kumar Geddapu <span>·</span> Pardha Praneeth Pudi</div>
+  </div>
+  <div class="side">
+    <b>CSE 598 · Group 11</b>Arizona State University<br>
+    Stakeholder: Xiaoou Liu<br>
+    Benchmark: τ²-bench Airline
+  </div>
+</header>
+
+<main>
+
+<!-- ================= ROW 1 ================= -->
+<section class="row r1">
+
+  <div class="card">
+    <h2><span class="n">1</span>The problem</h2>
+    <p>An LLM agent serves a customer over many turns: it asks questions, looks up records and changes bookings. The benchmark then returns <b>one number: 1 (pass) or 0 (fail)</b>.</p>
+    <div class="steps">
+      <div class="s">1</div><span class="arrow">→</span>
+      <div class="s">2</div><span class="arrow">→</span>
+      <div class="s q">?</div><span class="arrow">→</span>
+      <div class="s">4</div><span class="arrow">→</span>
+      <div class="s">5</div>
+      <div class="reward">Reward = 0 ✗</div>
+    </div>
+    <p>Which step caused the failure? Today someone must read every transcript by hand, which does not scale to thousands of runs.</p>
+    <div class="goal"><b>Our goal:</b> give <b>every agent step</b> a confidence score between 0 and 1. A low score means the step is probably wrong.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>The dataset</h2>
+    <p><b>τ²-bench Airline</b>: 50 customer-service tasks (cancel, rebook, bags…) with an airline database and a policy the agent must follow.</p>
+    <div class="tiles" style="margin-top:14px">
+      <div class="tile"><b>1,000</b><span>trajectories</span></div>
+      <div class="tile"><b>50</b><span>tasks × 20 runs</span></div>
+      <div class="tile"><b>680</b><span>runs passed</span></div>
+    </div>
+    <div class="split">
+      <div><div class="lab">Train · 15 tasks</div>fit models; no human labels</div>
+      <div><div class="lab">Test · 9 held-out tasks</div>180 runs, <b>2,857 steps</b> hand-labelled</div>
+    </div>
+    <div class="labelbar" role="img" aria-label="2,647 correct steps and 210 wrong steps">
+      <div style="width:92.65%;background:#9fb4c2"></div><div style="width:7.35%;background:var(--err)"></div>
+    </div>
+    <div class="legend-inline"><span><i class="sw" style="background:#9fb4c2"></i>2,647 correct steps</span><span><i class="sw" style="background:var(--err)"></i>210 wrong steps (7.4%)</span></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>The agents</h2>
+    <svg viewBox="0 0 740 330" width="100%" style="display:block;margin:0 0 6px;max-height:262px" aria-label="Agent loop diagram">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#3d5566"/></marker>
+      </defs>
+      <!-- user -->
+      <rect x="6" y="20" width="200" height="150" rx="18" fill="#efeafc" stroke="#7a5bd6" stroke-width="4"/>
+      <text x="106" y="72" text-anchor="middle" font-size="33" font-weight="800" fill="#4b2fa8">Simulated</text>
+      <text x="106" y="110" text-anchor="middle" font-size="33" font-weight="800" fill="#4b2fa8">customer</text>
+      <text x="106" y="140" text-anchor="middle" font-size="25" fill="#3d5566">LLM, temp 0.0</text>
+      <!-- agent -->
+      <rect x="270" y="20" width="200" height="150" rx="18" fill="#e8f0fb" stroke="#2a78d6" stroke-width="4"/>
+      <text x="370" y="72" text-anchor="middle" font-size="33" font-weight="800" fill="#1d5fae">Service</text>
+      <text x="370" y="110" text-anchor="middle" font-size="33" font-weight="800" fill="#1d5fae">agent</text>
+      <text x="370" y="140" text-anchor="middle" font-size="25" fill="#3d5566">LLM, temp 1.0</text>
+      <!-- env -->
+      <rect x="534" y="20" width="200" height="150" rx="18" fill="#fff4e0" stroke="#e08a00" stroke-width="4"/>
+      <text x="634" y="72" text-anchor="middle" font-size="33" font-weight="800" fill="#8a5200">Airline</text>
+      <text x="634" y="110" text-anchor="middle" font-size="33" font-weight="800" fill="#8a5200">database</text>
+      <text x="634" y="140" text-anchor="middle" font-size="25" fill="#3d5566">15 tools</text>
+      <!-- arrows -->
+      <line x1="212" y1="78" x2="264" y2="78" stroke="#3d5566" stroke-width="3.5" marker-end="url(#ah)"/>
+      <line x1="264" y1="112" x2="212" y2="112" stroke="#3d5566" stroke-width="3.5" marker-end="url(#ah)"/>
+      <text x="238" y="205" text-anchor="middle" font-size="25" fill="#3d5566">chat</text>
+      <line x1="476" y1="78" x2="528" y2="78" stroke="#3d5566" stroke-width="3.5" marker-end="url(#ah)"/>
+      <line x1="528" y1="112" x2="476" y2="112" stroke="#3d5566" stroke-width="3.5" marker-end="url(#ah)"/>
+      <text x="502" y="205" text-anchor="middle" font-size="25" fill="#3d5566">tools</text>
+      <!-- reward -->
+      <rect x="170" y="232" width="400" height="90" rx="14" fill="#0f2a3d"/>
+      <text x="370" y="272" text-anchor="middle" font-size="29" font-weight="800" fill="#fff">Reward checker</text>
+      <text x="370" y="302" text-anchor="middle" font-size="24" fill="#cfe0ea">final database correct? → 1 or 0</text>
+      <path d="M634,172 C634,230 600,262 546,270" fill="none" stroke="#3d5566" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+    </svg>
+    <ul class="clean" style="font-size:27px">
+      <li><b>Service agent</b> (Qwen3.8-27B, ASU-hosted) follows the airline policy and calls tools like <i>cancel_reservation</i>.</li>
+      <li><b>Simulated customer</b> (same model) follows a hidden script, e.g. “cancel, but only with a refund”. <b>One step</b> = an agent message, or a tool call plus its result.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= ROW 2 : PIPELINE ================= -->
+<section class="card">
+  <h2><span class="n">4</span>How it works: from transcripts to step scores</h2>
+  <div class="pipe">
+    <div class="stage"><b>1 · Run</b> the agent 20× per task</div>
+    <div class="arr"><svg width="46" height="46" viewBox="0 0 10 10"><path d="M1,3h5V0.5L9.5,5L6,9.5V7H1z" fill="#00807a"/></svg></div>
+    <div class="stage"><b>2 · Build</b> a step graph per run</div>
+    <div class="arr"><svg width="46" height="46" viewBox="0 0 10 10"><path d="M1,3h5V0.5L9.5,5L6,9.5V7H1z" fill="#00807a"/></svg></div>
+    <div class="stage"><b>3 · Score</b> each step (A or B)</div>
+    <div class="arr"><svg width="46" height="46" viewBox="0 0 10 10"><path d="M1,3h5V0.5L9.5,5L6,9.5V7H1z" fill="#00807a"/></svg></div>
+    <div class="stage dark"><b>4 · Evaluate</b> vs. step labels</div>
+  </div>
+  <div class="branches">
+    <div class="branch a">
+      <div class="tag">Approach A · reference-based</div>
+      <h3>NIBS: compare each step with successful runs</h3>
+      <p>Find each step’s most similar step in the <b>other passing runs of the same task</b>. No good match → low confidence.</p>
+      <ul>
+        <li>Similarity: <b>Cosine</b> (MiniLM embeddings) or <b>NLI</b> (DeBERTa-large-MNLI)</li>
+        <li>Aggregate: <b>Max</b> (best single match) or <b>Mean</b> over references</li>
+      </ul>
+      <span class="pill need">needs passing runs at test time</span>
+    </div>
+    <div class="branch b">
+      <div class="tag">Approach B · learned</div>
+      <h3>GIBS: a graph neural network learns confidence</h3>
+      <p>A 2-layer GNN reads the step graph (MiniLM text + NLI agreement with customer and policy), trained on 15 tasks to predict a <b>consensus target</b>.</p>
+      <ul>
+        <li>Paper’s target <b>MCS</b>: share of successful runs whose largest common subgraph includes the step</li>
+        <li>Our variations: <b>target</b> (NLI best match, GED, FGW), <b>edges</b> (typed, NLI-inferred) and <b>model</b> (GCN, R-GCN, GAT, MLP)</li>
+      </ul>
+      <span class="pill free">no reference runs needed at test time</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROW 3 : CASE STUDY ================= -->
+<section class="row r3">
+  <div class="card">
+    <h2><span class="n">5</span>A real failed run as a graph (Task 1)</h2>
+    <svg viewBox="0 0 1040 592" width="100%" style="display:block;max-height:560px" aria-label="Trajectory graph of a failed Task 1 run">
+      <defs>
+        <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a9ba6"/></marker>
+        <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#00807a"/></marker>
+      </defs>
+      <style>.nt{font-size:25px;font-weight:800}.nd{font-size:23px;fill:#3d5566}.ndw{font-size:23px;fill:#7a1d1c;font-weight:700}</style>
+      <line x1="330" y1="60" x2="330" y2="74" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="128" x2="330" y2="142" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="196" x2="330" y2="210" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="264" x2="330" y2="278" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="332" x2="330" y2="346" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="400" x2="330" y2="414" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="468" x2="330" y2="482" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <rect x="20" y="8" width="640" height="52" rx="12" fill="#efeafc" stroke="#7a5bd6" stroke-width="3"/><text x="40" y="43" class="nt" fill="#4b2fa8">Customer</text><text x="170" y="43" class="nd">“cancel my PHL → LGA trip”</text>
+      <rect x="20" y="76" width="640" height="52" rx="12" fill="#e8f0fb" stroke="#2a78d6" stroke-width="3"/><text x="40" y="111" class="nt" fill="#1d5fae">Agent</text><text x="170" y="111" class="nd">asks for user ID, reservation, reason</text>
+      <rect x="20" y="144" width="640" height="52" rx="12" fill="#efeafc" stroke="#7a5bd6" stroke-width="3"/><text x="40" y="179" class="nt" fill="#4b2fa8">Customer</text><text x="170" y="179" class="nd">raj_sanchez_7340 · “change of plans”</text>
+      <rect x="20" y="212" width="640" height="52" rx="12" fill="#fff4e0" stroke="#e08a00" stroke-width="3"/><text x="40" y="247" class="nt" fill="#8a5200">Tool</text><text x="170" y="247" class="nd">get_user_details → 5 reservation IDs</text>
+      <rect x="20" y="280" width="640" height="52" rx="12" fill="#fff4e0" stroke="#e08a00" stroke-width="3"/><text x="40" y="315" class="nt" fill="#8a5200">Tool ×5</text><text x="170" y="315" class="nd">get_reservation_details → finds Q69X3R</text>
+      <rect x="20" y="348" width="640" height="52" rx="12" fill="#fdeceb" stroke="#c62f2e" stroke-width="5"/><text x="40" y="383" class="nt" fill="#a32322">Agent ✗</text><text x="170" y="383" class="ndw">“Yes, you will receive a full refund”</text>
+      <rect x="20" y="416" width="640" height="52" rx="12" fill="#efeafc" stroke="#7a5bd6" stroke-width="3"/><text x="40" y="451" class="nt" fill="#4b2fa8">Customer</text><text x="170" y="451" class="nd">“Yes, please go ahead and cancel”</text>
+      <rect x="20" y="484" width="640" height="52" rx="12" fill="#fdeceb" stroke="#c62f2e" stroke-width="5"/><text x="40" y="519" class="nt" fill="#a32322">Tool ✗</text><text x="170" y="519" class="ndw">cancel_reservation(Q69X3R)</text>
+      <path d="M660,170.0 C750,180.0 750,228.0 666,238.0" fill="none" stroke="#00807a" stroke-width="4" marker-end="url(#ad)"/><text x="740" y="212.0" font-size="22" font-weight="700" fill="#00665f">user ID</text>
+      <path d="M660,238.0 C750,248.0 750,296.0 666,306.0" fill="none" stroke="#00807a" stroke-width="4" marker-end="url(#ad)"/><text x="740" y="280.0" font-size="22" font-weight="700" fill="#00665f">reservation IDs</text>
+      <path d="M660,306.0 C860,316.0 860,500.0 666,510.0" fill="none" stroke="#00807a" stroke-width="4" marker-end="url(#ad)"/><text x="820" y="416.0" font-size="22" font-weight="700" fill="#00665f">Q69X3R</text>
+      <g transform="translate(20,574)" font-size="22" fill="#3d5566">
+        <line x1="0" y1="-7" x2="44" y2="-7" stroke="#8a9ba6" stroke-width="3"/><text x="54" y="0">temporal edge</text>
+        <line x1="240" y1="-7" x2="284" y2="-7" stroke="#00807a" stroke-width="4"/><text x="294" y="0">data-dependency edge</text>
+        <rect x="580" y="-21" width="26" height="26" rx="5" fill="#fdeceb" stroke="#c62f2e" stroke-width="4"/><text x="616" y="0">wrong step</text>
+      </g></svg>
+  </div>
+
+  <div class="card case-right">
+    <h2><span class="n">6</span>What went wrong, and how we catch it</h2>
+    <p>The customer wants to cancel an <b>economy</b> trip, booked <b>over 24 h ago</b>, <b>no insurance</b>, due to a change of plans.</p>
+    <div class="verdict"><b>Policy:</b> this booking cannot be cancelled. The agent still <b>promised a full refund</b> and <b>called cancel_reservation</b>. No tool returned an error, yet the task fails (reward 0).</div>
+    <p>Pass/fail can’t say <i>which</i> step is to blame. The other 19 runs of this task can:</p>
+    <div class="compare">
+      <div class="ok"><b class="big">0 of 5</b>passing runs cancelled; they declined or transferred to a human.</div>
+      <div class="bad"><b class="big">15 of 15</b>failing runs called <i>cancel_reservation</i>.</div>
+    </div>
+    <p style="margin-top:12px">The refund promise and cancel call have <b>no match in any successful run</b> → <b>low confidence</b>; the look-ups match well. B learns this pattern, so new runs need no references.</p>
+  </div>
+</section>
+
+<!-- ================= ROW 4 : RESULTS ================= -->
+<section class="row r4">
+  <div class="card">
+    <h2><span class="n">7</span>Results: do low scores find the wrong steps?</h2>
+    <p class="muted" style="font-size:25px;margin-top:-4px">AUROC on 2,857 labelled steps from 9 held-out tasks (0.5 = random, 1 = perfect)</p>
+    <svg id="chart" viewBox="0 0 1240 900" width="100%" style="display:block;margin-top:8px" role="img" aria-label="AUROC by method"></svg>
+  </div>
+
+  <div class="card findings">
+    <h2><span class="n">8</span>Key findings</h2>
+    <div class="hero"><b class="num">0.792</b><span>best AUROC: GCN with NLI data edges. It needs <b>no reference runs</b> at test time.</span></div>
+    <ol>
+      <li><b>The training target matters most.</b> Swapping the paper's MCS target for the best NLI match raised GCN from 0.681 to 0.782.</li>
+      <li><b>Meaningful edges help.</b> Typed edges (R-GCN) reached 0.789; NLI-inferred data edges 0.792.</li>
+      <li><b>Structure beats “connect everything”.</b> GAT on the trajectory graph: 0.771; on a complete graph: 0.522.</li>
+      <li><b>The simple baseline is strong.</b> NIBS Cos-Max: 0.766, and Max beats Mean for both similarities.</li>
+      <li><b>Weak target, no graph gain.</b> With FGW targets an MLP (0.695) equals the GCN (0.696).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= ROW 5 ================= -->
+<section class="row r5">
+  <div class="card">
+    <div class="two">
+      <div>
+        <h2>Limitations</h2>
+        <ul class="clean">
+          <li>One domain (Airline) and one agent model so far.</li>
+          <li>Step labels come from our team; no second-annotator agreement yet.</li>
+          <li>Graph models see the whole run: <b>offline diagnosis</b>, not live monitoring.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Next steps</h2>
+        <ul class="clean">
+          <li>Past-only scoring, so confidence can be used while the agent runs.</li>
+          <li>Confidence-guided self-correction: re-check low-confidence steps.</li>
+          <li>Cross-domain test (e.g. τ²-bench Retail) and independent label review.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Team &amp; code</h2>
+    <div class="team">
+      <div class="qr"><img src="qr.svg" alt="QR code to GitHub repository">Scan for the code</div>
+      <div style="font-size:25px">
+        <p><b>Pardha P. Pudi</b>: 1,000 trajectories; MCS &amp; GIBS experiments</p>
+        <p><b>Sumanth R. Velagala</b> &amp; <b>Praneeth K. Geddapu</b>: NA-MCS, GED, GCN+NLI, Transformer variants</p>
+        
+        <p class="muted" style="font-size:22px;margin-top:8px">github.com/sumanthvelagala/stepwise-confidence-agents</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>Method adapted from “Diagnosing Multi-step Reasoning Failures in Black-box LLMs via Stepwise Confidence Attribution” (ICML 2026)</span>
+  <span>Thanks: Xiaoou Liu (stakeholder), Dylan Eden (GPU support)</span>
+</footer>
+</div>
+
+<script>
+// Dot plot of AUROC by method, grouped by approach. Values from the TA report.
+(function () {
+  const groups = [
+    { name: "Ours: learned GNN, new targets & edges", color: "#1baf7a", ink: "#0b7a53", rows: [
+      ["GCN + NLI data edges (NLI target)", 0.792],
+      ["R-GCN, typed edges (NLI target)", 0.789],
+      ["GCN (NLI target)", 0.782],
+      ["GAT, trajectory graph (NLI target)", 0.771],
+      ["GCN (FGW target)", 0.696],
+      ["GAT, complete graph (NLI target)", 0.522],
+    ]},
+    { name: "Approach A: NIBS (reference-based)", color: "#2a78d6", ink: "#1d5fae", rows: [
+      ["Cos-Max", 0.766], ["NLI-Max", 0.722], ["Cos-Mean", 0.658], ["NLI-Mean", 0.595],
+    ]},
+    { name: "Approach B as in the paper: MCS target", color: "#eb6834", ink: "#b8461a", rows: [
+      ["GAT, trajectory graph", 0.711], ["R-GCN", 0.704], ["GCN", 0.681], ["GAT, complete graph", 0.471],
+    ]},
+  ];
+  const svg = document.getElementById("chart");
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 1240, labelW = 470, x0 = 0.45, x1 = 0.82, plotL = labelW + 20, plotR = W - 70;
+  const X = v => plotL + (v - x0) / (x1 - x0) * (plotR - plotL);
+  const el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
+  const rowH = 28, headH = 38;
+  let y = 10;
+  const top = y;
+  // compute total height first
+  let total = 0; groups.forEach(g => total += headH + g.rows.length * rowH + 10);
+  const bottom = top + total;
+  // grid + axis
+  [0.5, 0.6, 0.7, 0.8].forEach(v => {
+    el("line", { x1: X(v), x2: X(v), y1: top, y2: bottom, stroke: v === 0.5 ? "#8a9ba6" : "#e3e9ed", "stroke-width": v === 0.5 ? 3 : 2, "stroke-dasharray": v === 0.5 ? "10 7" : "" });
+    el("text", { x: X(v), y: bottom + 32, "text-anchor": "middle", "font-size": 24, fill: "#6b7f8c" }, v.toFixed(1));
+  });
+  el("text", { x: X(0.5) + 10, y: bottom + 64, "font-size": 23, fill: "#6b7f8c" }, "← random guessing (0.5)");
+  el("text", { x: plotR, y: bottom + 64, "text-anchor": "end", "font-size": 23, fill: "#6b7f8c" }, "AUROC →");
+  groups.forEach(g => {
+    el("rect", { x: 0, y: y + 12, width: 18, height: 18, rx: 4, fill: g.color });
+    el("text", { x: 30, y: y + 30, "font-size": 26, "font-weight": 800, fill: g.ink }, g.name);
+    y += headH;
+    g.rows.forEach(([label, v], i) => {
+      const cy = y + i * rowH + rowH / 2;
+      el("text", { x: labelW, y: cy + 9, "text-anchor": "end", "font-size": 25, fill: "#0f2a3d" }, label);
+      el("line", { x1: X(x0), x2: X(v), y1: cy, y2: cy, stroke: g.color, "stroke-width": 4, "stroke-linecap": "round", opacity: 0.45 });
+      el("circle", { cx: X(v), cy, r: 13, fill: g.color, stroke: "#fff", "stroke-width": 3 });
+      el("text", { x: X(v) + 22, y: cy + 9, "font-size": 25, "font-weight": 800, fill: "#0f2a3d" }, v.toFixed(3));
+    });
+    y += g.rows.length * rowH + 10;
+  });
+  svg.setAttribute("viewBox", `0 0 ${W} ${bottom + 74}`);
+})();
+</script>
+<script>
+// Layout check: if content is clipped, show a red badge (must be absent in the final PDF).
+if(location.search==='?nat'){document.write('<style>.row{align-items:start}</style>')}
+if(location.search==='?full'){document.write('<style>.poster,html,body{height:auto!important}main{overflow:visible!important}</style>')}
+window.addEventListener('load',()=>{const m=document.querySelector('main');const o=m.scrollHeight-m.clientHeight;document.documentElement.dataset.overflow=o+' main='+m.clientHeight+' '+[...m.children].map(x=>x.offsetTop+':'+x.offsetHeight+':'+[...x.children].map(c=>c.offsetHeight).join('/')).join(' ');if(o>0){const d=document.createElement('div');d.textContent='OVERFLOW '+o+'px';d.style.cssText='position:fixed;top:0;left:0;background:red;color:#fff;font-size:80px;z-index:9';document.body.appendChild(d);}});
+</script>
+</body>
+</html>

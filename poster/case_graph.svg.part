@@ -1,0 +1,29 @@
+<svg viewBox="0 0 1040 592" width="100%" style="display:block;max-height:500px" aria-label="Trajectory graph of a failed Task 1 run">
+      <defs>
+        <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a9ba6"/></marker>
+        <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#00807a"/></marker>
+      </defs>
+      <style>.nt{font-size:25px;font-weight:800}.nd{font-size:23px;fill:#3d5566}.ndw{font-size:23px;fill:#7a1d1c;font-weight:700}</style>
+      <line x1="330" y1="60" x2="330" y2="74" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="128" x2="330" y2="142" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="196" x2="330" y2="210" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="264" x2="330" y2="278" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="332" x2="330" y2="346" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="400" x2="330" y2="414" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <line x1="330" y1="468" x2="330" y2="482" stroke="#8a9ba6" stroke-width="3" marker-end="url(#at)"/>
+      <rect x="20" y="8" width="640" height="52" rx="12" fill="#efeafc" stroke="#7a5bd6" stroke-width="3"/><text x="40" y="43" class="nt" fill="#4b2fa8">Customer</text><text x="170" y="43" class="nd">“cancel my PHL → LGA trip”</text>
+      <rect x="20" y="76" width="640" height="52" rx="12" fill="#e8f0fb" stroke="#2a78d6" stroke-width="3"/><text x="40" y="111" class="nt" fill="#1d5fae">Agent</text><text x="170" y="111" class="nd">asks for user ID, reservation, reason</text>
+      <rect x="20" y="144" width="640" height="52" rx="12" fill="#efeafc" stroke="#7a5bd6" stroke-width="3"/><text x="40" y="179" class="nt" fill="#4b2fa8">Customer</text><text x="170" y="179" class="nd">raj_sanchez_7340 · “change of plans”</text>
+      <rect x="20" y="212" width="640" height="52" rx="12" fill="#fff4e0" stroke="#e08a00" stroke-width="3"/><text x="40" y="247" class="nt" fill="#8a5200">Tool</text><text x="170" y="247" class="nd">get_user_details → 5 reservation IDs</text>
+      <rect x="20" y="280" width="640" height="52" rx="12" fill="#fff4e0" stroke="#e08a00" stroke-width="3"/><text x="40" y="315" class="nt" fill="#8a5200">Tool ×5</text><text x="170" y="315" class="nd">get_reservation_details → finds Q69X3R</text>
+      <rect x="20" y="348" width="640" height="52" rx="12" fill="#fdeceb" stroke="#c62f2e" stroke-width="5"/><text x="40" y="383" class="nt" fill="#a32322">Agent ✗</text><text x="170" y="383" class="ndw">“Yes, you will receive a full refund”</text>
+      <rect x="20" y="416" width="640" height="52" rx="12" fill="#efeafc" stroke="#7a5bd6" stroke-width="3"/><text x="40" y="451" class="nt" fill="#4b2fa8">Customer</text><text x="170" y="451" class="nd">“Yes, please go ahead and cancel”</text>
+      <rect x="20" y="484" width="640" height="52" rx="12" fill="#fdeceb" stroke="#c62f2e" stroke-width="5"/><text x="40" y="519" class="nt" fill="#a32322">Tool ✗</text><text x="170" y="519" class="ndw">cancel_reservation(Q69X3R)</text>
+      <path d="M660,170.0 C750,180.0 750,228.0 666,238.0" fill="none" stroke="#00807a" stroke-width="4" marker-end="url(#ad)"/><text x="740" y="212.0" font-size="22" font-weight="700" fill="#00665f">user ID</text>
+      <path d="M660,238.0 C750,248.0 750,296.0 666,306.0" fill="none" stroke="#00807a" stroke-width="4" marker-end="url(#ad)"/><text x="740" y="280.0" font-size="22" font-weight="700" fill="#00665f">reservation IDs</text>
+      <path d="M660,306.0 C860,316.0 860,500.0 666,510.0" fill="none" stroke="#00807a" stroke-width="4" marker-end="url(#ad)"/><text x="820" y="416.0" font-size="22" font-weight="700" fill="#00665f">Q69X3R</text>
+      <g transform="translate(20,574)" font-size="22" fill="#3d5566">
+        <line x1="0" y1="-7" x2="44" y2="-7" stroke="#8a9ba6" stroke-width="3"/><text x="54" y="0">temporal edge</text>
+        <line x1="240" y1="-7" x2="284" y2="-7" stroke="#00807a" stroke-width="4"/><text x="294" y="0">data-dependency edge</text>
+        <rect x="580" y="-21" width="26" height="26" rx="5" fill="#fdeceb" stroke="#c62f2e" stroke-width="4"/><text x="616" y="0">wrong step</text>
+      </g></svg>
