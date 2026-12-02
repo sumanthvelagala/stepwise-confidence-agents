@@ -742,7 +742,7 @@ Shared work:
 
 **AI-assisted commits.** Commits authored by `praneethkumargeddapu` that list "Claude" as a co-author
 (`Co-Authored-By: Claude …`) were made by **Praneeth Kumar Geddapu**, using Claude Code (Anthropic's AI coding
-assistant) as a tool. They are Praneeth's commits, pushed from his account. Other team members' commits that carry the
+assistant) as a tool. They are Praneeth's commits, pushed from the `praneethkumargeddapu` account. Other team members' commits that carry the
 same trailer were made by those team members.
 
 ---
