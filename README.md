@@ -40,6 +40,33 @@ trajectories*: multi-turn conversations in which the agent calls tools that chan
 
 ---
 
+## Pipeline at a glance
+
+Every stage has code and saved outputs in this repository. Stages 1–5 build the step-confidence scorer; stage 6 uses
+it inside a running agent; stage 7 evaluates both.
+
+```
+τ²-bench Airline ─► 1 collect runs ─► 2 label steps ─► 3 step graphs + MCS consensus ─► 4 NIBS baselines
+                                                                    │
+                                                                    ▼
+                    7 evaluate ◄─ 6 confidence-gated retry harness ◄─ 5 train GNN scorer
+```
+
+| # | Stage | Code | How to run | Output in this repo |
+|---|---|---|---|---|
+| 1 | Collect agent trajectories (Qwen3.8-27B, 50 tasks × 20 trials) | [`collection/run_tau2.py`](collection/run_tau2.py) | `python3 collection/run_tau2.py --backend asu --model qwen38-27b --tasks $(seq 0 49) --trials 20 --output results/free_asu/<name>` | [`results.json.gz`](results/free_asu/main-qwen38-27b-serial-none/results.json.gz) (1,000 runs: 680 pass, 320 fail), [collection report](results/free_asu/main-qwen38-27b-serial-none/COLLECTION_RESULTS.md) |
+| 2 | Label every agent step correct / incorrect | [`export_annotation_csv.py`](export_annotation_csv.py), [`annotate.py`](annotate.py) | `python3 export_annotation_csv.py`, then `python3 annotate.py --task <id>` | [`annotations/steps_to_annotate_reviewed.csv`](annotations/steps_to_annotate_reviewed.csv) (2,857 steps, 9 tasks), [`annotations/praneeth/`](annotations/praneeth/) (1,837 steps, 5 tasks) |
+| 3 | Step graphs, DeBERTa-MNLI matching, MCS consensus targets | [`gibs/graph/`](gibs/graph/), [`gibs/mcs/`](gibs/mcs/) (also inlined in the notebooks) | `.venv/bin/python -B gibs/validation/run_c4.py compute`, then `… analyze` | [`gibs/validation/`](gibs/validation/) reports and result files |
+| 4 | Paper NIBS baselines (Cos / NLI, Max / Mean) | [`gibs_controlled_experiments.ipynb`](gibs_controlled_experiments.ipynb) cell 53; [`nibs/`](nibs/) | run the notebook (see §7) | Saved in cell 53: Cos-Max 0.766, NLI-Max 0.722 |
+| 5 | Train the GNN step scorer (22 configurations × 5 seeds) | [`gibs_controlled_experiments.ipynb`](gibs_controlled_experiments.ipynb) cells 21–47; single-model resumable version [`praneeth/gcn_nli_retrain/`](praneeth/gcn_nli_retrain/) | run the notebook (see §7) | Saved in cell 49: best GCN + NLI 0.7916; checkpoints [`praneeth/gcn_nli_retrain/checkpoints/`](praneeth/gcn_nli_retrain/checkpoints/) |
+| 6 | Confidence-gated retry harness on live τ²-bench runs | [`harness/`](harness/), [`run_harness.py`](run_harness.py), [`praneeth/harness_sol_run/harness/`](praneeth/harness_sol_run/harness/) | `sbatch harness/run_hard_tasks.sh` (6 tasks, GPT-4o-mini retries); `sbatch praneeth/harness_sol_run/harness/run_{baseline,harness}.sh` (50 tasks, same-model retries) | [`results/hard_baseline/`](results/hard_baseline/), [`results/hard_harness_gpt/`](results/hard_harness_gpt/), [`praneeth/harness_sol_run/results/`](praneeth/harness_sol_run/results/) |
+| 7 | Evaluate: step AUROC on held-out labels; pass rate with vs without the harness | notebook cell 49; [`harness/check_results.py`](harness/check_results.py); [`analyze_run.py`](praneeth/harness_sol_run/harness/analyze_run.py) | `python3 praneeth/harness_sol_run/harness/analyze_run.py <baseline.json> <harness.json> <harness.log>` | §6, [`praneeth/harness_sol_run/results/analysis.txt`](praneeth/harness_sol_run/results/analysis.txt) |
+
+**Data setup (once):** `gunzip -k results/free_asu/main-qwen38-27b-serial-none/results.json.gz`. The annotation
+tools and notebooks read `results.json` from that path.
+
+---
+
 ## 1. Project overview
 
 ### Goal
@@ -453,7 +480,9 @@ run_harness.py                    local harness runner
 run_tau2_gpu.py                   tau2-bench launcher wrapper
 visualize_gcn_graph.py            step graph + confidence visualization
 annotations/
-  steps_to_annotate_all.csv       2,857 annotated steps
+  steps_to_annotate_all.csv       all 8,017 exported steps (labels for the original tasks)
+  steps_to_annotate_reviewed.csv  2,857 reviewed labels, 9 evaluation tasks (final results)
+  praneeth/                       1,837 labels, tasks 22/35/37/39/41
 results/
   hard_baseline/results.json      20-trial baseline (6 hard tasks)
   hard_harness_gpt/results.json   20-trial harness (6 hard tasks)
@@ -476,7 +505,12 @@ gibs/
     results_pilot/, results_c4/, results_c5/, results_c6/, results_eval/, results_audit/, …
   examples/                       hand-verified Task 48 graph and NLI probe outputs
   run_gibs.py, scoring/, similarity/, graph/builder.py   earlier WL-kernel prototype
-results/pilot/, results/probe/    τ²-bench trajectories (results.json)
+results/pilot/, results/probe/    Phase 1 τ²-bench trajectories (Groq gpt-oss-20b)
+results/free_asu/main-qwen38-27b-serial-none/results.json.gz   Phase 2 trajectories (Qwen3.8-27B, 1,000 runs)
+collection/                       trajectory collection on ASU / Ollama (Pardha)
+gibs/fresh/, gibs/comparison/, gibs/learned/   paper GIBS / C4 vs NIBS comparisons (Pardha)
+demo_ui/                          offline results demo (Pardha)
+praneeth/                         harness Sol run, GCN+NLI retrain, ML-GIBS, baselines (Praneeth)
 ```
 
 The paper PDF is not included; see the arXiv link above.
@@ -522,7 +556,7 @@ All `compute` steps are resumable and never overwrite existing result files.
 The notebook is fully self-contained (all GIBS/MCS/NLI code is inlined).
 
 **Required inputs:**
-- Trajectory data: `results/free_asu/main-qwen38-27b-serial-none/results.json` (Qwen3.8-27B, 50 tasks × 20 runs collected with [`collection/`](collection/); the notebook uses 24 of these tasks, 15 for training and 9 for evaluation — not in repo due to size; available on Sol at `/home/svelag11/agentic/results/free_asu/`)
+- Trajectory data: `results/free_asu/main-qwen38-27b-serial-none/results.json` (Qwen3.8-27B, 50 tasks × 20 runs collected with [`collection/`](collection/); the notebook uses 24 of these tasks, 15 for training and 9 for evaluation — in the repo as `results.json.gz`; run `gunzip -k` on it first)
 - Reviewed annotations: `annotations/steps_to_annotate_reviewed.csv` (in repo)
 
 **Setup:**
